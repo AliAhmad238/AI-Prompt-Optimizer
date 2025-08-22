@@ -1,9 +1,15 @@
 import streamlit as st
 from engine import AdvancedPromptOptimizer
+from llm_optimizer import optimize_with_llm
+from dotenv import load_dotenv
+import os
 
-MODEL_COSTS = {
-    "GPT-5": (0.03, 0.06),
-    "Claude": (0.02, 0.08),
+load_dotenv()
+
+cost_model = {
+    "GPT-4": (0.01, 0.03),
+    "Claude Opus": (0.015, 0.075),
+    "Claude Sonnet": (0.003, 0.015),
     "LLaMA 2": (0.012, 0.04),
     "Custom": (None, None),
 }
@@ -21,27 +27,50 @@ def main():
     col1, col2 = st.columns([0.6, 0.4])  # 60/40 split for better space utilization
 
     with col1:
-        prompt = st.text_area(
-            "Original Prompt", height=200, placeholder="Paste your AI prompt here..."
-        )
-        aggressiveness = st.slider(
-            "Optimization Level",
-            0.0,
-            1.0,
-            0.7,
-            help="Higher = more aggressive shortening",
-        )
-        model = st.selectbox("AI Model", list(MODEL_COSTS.keys()))
+        st.subheader("LLM Cost")
+        model = st.selectbox("Select LLM Model", list(cost_model.keys()))
 
         if model == "Custom":
             input_cost = st.number_input("Input Cost ($/1K tokens)", 0.01, 1.0, 0.03)
             output_cost = st.number_input("Output Cost ($/1K tokens)", 0.01, 1.0, 0.06)
         else:
-            input_cost, output_cost = MODEL_COSTS[model]
+            input_cost, output_cost = cost_model[model]
+
+        st.subheader("Optimization Model")
+        optimizer_model = st.selectbox("Choose Optimizer", ["spaCy + Lemminflect", "GPT-5"])
+
+        prompt = st.text_area(
+            "Original Prompt", height=200, placeholder="Paste your AI prompt here..."
+        )
+
+        aggressiveness = 1.0
+        if optimizer_model == "spaCy + Lemminflect":
+            aggressiveness = st.slider(
+                "Optimization Level (for spaCy)",
+                0.0,
+                1.0,
+                0.7,
+                help="Higher = more aggressive shortening",
+            )
 
     if st.button("Optimize", type="primary"):
-        optimizer = AdvancedPromptOptimizer()
-        optimized, orig_toks, new_toks = optimizer.optimize(prompt, aggressiveness)
+        if optimizer_model == "spaCy + Lemminflect":
+            optimizer = AdvancedPromptOptimizer()
+            optimized, orig_toks, new_toks = optimizer.optimize(prompt, aggressiveness)
+        else: # GPT-5
+            api_key = os.getenv("AIMLAPI_API_KEY")
+            if not api_key or api_key == "<YOUR_API_KEY>":
+                st.error("Please set your AIMLAPI_API_KEY in the .env file.")
+                return
+            optimized = optimize_with_llm(prompt, api_key)
+            # We need to calculate the tokens for the optimized prompt
+            # This is a simplification, as we don't have the exact tokenizer for gpt-5
+            # We will use tiktoken as an approximation
+            import tiktoken
+            tokenizer = tiktoken.get_encoding("cl100k_base")
+            orig_toks = len(tokenizer.encode(prompt))
+            new_toks = len(tokenizer.encode(optimized))
+
         if orig_toks == 0:
             st.warning("Please enter a valid prompt.")
             return
@@ -70,12 +99,12 @@ def main():
             # Token Savings - Percentage First
             st.markdown(
                 f"""
-                <div style="background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
-                    <h3 style="color:#2e86c1;margin-top:0;">Token Reduction</h3>
-                    <div style="font-size:28px;font-weight:bold;color:#27ae60;text-align:center;">
+                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
+                    <h3 style=\"color:#2e86c1;margin-top:0;\">Token Reduction</h3>
+                    <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
                         {percent_savings:.1f}%
                     </div>
-                    <div style="text-align:center;color:#7f8c8d;font-size:14px;">
+                    <div style=\"text-align:center;color:#7f8c8d;font-size:14px;\">
                         {token_savings} tokens saved
                     </div>
                 </div>
@@ -84,19 +113,22 @@ def main():
             )
 
             # Cost Savings - Percentage First
-            cost_percent_savings = (
-                total_cost_savings
-                / (orig_toks * (input_cost + output_cost) / 1000)
-                * 100
-            )
+            if orig_toks > 0 and (input_cost + output_cost) > 0:
+                cost_percent_savings = (
+                    total_cost_savings
+                    / (orig_toks * (input_cost + output_cost) / 1000)
+                    * 100
+                )
+            else:
+                cost_percent_savings = 0
             st.markdown(
                 f"""
-                <div style="background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
-                    <h3 style="color:#2e86c1;margin-top:0;">Cost Reduction</h3>
-                    <div style="font-size:28px;font-weight:bold;color:#27ae60;text-align:center;">
+                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
+                    <h3 style=\"color:#2e86c1;margin-top:0;\">Cost Reduction</h3>
+                    <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
                         {cost_percent_savings:.1f}%
                     </div>
-                    <div style="text-align:center;color:#7f8c8d;font-size:14px;">
+                    <div style=\"text-align:center;color:#7f8c8d;font-size:14px;\">
                         ${total_cost_savings:.4f} saved per call
                     </div>
                 </div>
