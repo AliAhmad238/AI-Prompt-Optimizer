@@ -134,26 +134,19 @@ Token counting is done with `tiktoken` for accurate savings estimation.
 
 ---
 
-## 💡 Example
+## 💡 Example Prompts for Testing
 
-**Original Prompt:**
-
-```
-Could you please carefully write a very detailed explanation of the process
-that happens when water turns into ice? I need this in JSON format with keys:
-'process_name', 'temperature'. Also, include both advantages and disadvantages of this transition.
-```
-
-**Optimized Prompt (spaCy + Lemminflect, 70% Aggressive):**
-
-```
-explanation process water ice format keys temperature advantages disadvantages transition
-```
-
-**Savings:**
-
-- **Tokens:** ↓ 78.8% (41 tokens saved)
-- **Cost:** ↓ 78.8% per API call
+| Persona | Quality | Prompt |
+| --- | --- | --- |
+| **Default** | Bad | "give me code" |
+| | Medium | "Can you please give me the python code for a flask app" |
+| | Good | "Generate a Python script for a simple Flask application with a single endpoint that returns 'Hello, World!'. Include comments to explain each part of the code." |
+| **UI/UX Designer** | Bad | "make it look better" |
+| | Medium | "Improve the user interface of my website" |
+| | Good | "Analyze the user flow for our e-commerce checkout process and identify three areas for improvement to reduce cart abandonment. Provide wireframes for the proposed changes." |
+| **Software Engineer** | Bad | "my code is broken" |
+| | Medium | "I'm getting a null pointer exception in my java code" |
+| | Good | "I'm encountering a `NullPointerException` in my Java application on line 42 of the `UserAuthentication.java` file. The error occurs when trying to access the `username` property of a `User` object. Provide a code snippet to safely handle this null case." |
 
 ---
 
