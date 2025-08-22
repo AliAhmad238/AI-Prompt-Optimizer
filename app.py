@@ -1,6 +1,6 @@
 import streamlit as st
 from engine import AdvancedPromptOptimizer
-from llm_optimizer import optimize_with_llm
+from llm_optimizer import optimize_with_llm, PERSONAS
 from dotenv import load_dotenv
 import os
 
@@ -39,6 +39,10 @@ def main():
         st.subheader("Optimization Model")
         optimizer_model = st.selectbox("Choose Optimizer", ["spaCy + Lemminflect", "GPT-5"])
 
+        persona = "Default"
+        if optimizer_model == "GPT-5":
+            persona = st.selectbox("Choose Persona", list(PERSONAS.keys()))
+
         prompt = st.text_area(
             "Original Prompt", height=200, placeholder="Paste your AI prompt here..."
         )
@@ -62,7 +66,7 @@ def main():
             if not api_key or api_key == "<YOUR_API_KEY>":
                 st.error("Please set your AIMLAPI_API_KEY in the .env file.")
                 return
-            optimized = optimize_with_llm(prompt, api_key)
+            optimized = optimize_with_llm(prompt, api_key, persona)
             # We need to calculate the tokens for the optimized prompt
             # This is a simplification, as we don't have the exact tokenizer for gpt-5
             # We will use tiktoken as an approximation
@@ -77,7 +81,7 @@ def main():
 
         # Calculate savings
         token_savings = orig_toks - new_toks
-        percent_savings = (token_savings / orig_toks) * 100
+        percent_savings = (token_savings / orig_toks) * 100 if orig_toks > 0 else 0
         input_cost_savings = token_savings * input_cost / 1000
         output_cost_savings = token_savings * output_cost / 1000
         total_cost_savings = input_cost_savings + output_cost_savings
@@ -99,7 +103,7 @@ def main():
             # Token Savings - Percentage First
             st.markdown(
                 f"""
-                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
+                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;\">
                     <h3 style=\"color:#2e86c1;margin-top:0;\">Token Reduction</h3>
                     <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
                         {percent_savings:.1f}%
@@ -123,7 +127,7 @@ def main():
                 cost_percent_savings = 0
             st.markdown(
                 f"""
-                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
+                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;\">
                     <h3 style=\"color:#2e86c1;margin-top:0;\">Cost Reduction</h3>
                     <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
                         {cost_percent_savings:.1f}%
