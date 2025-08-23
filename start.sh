@@ -19,7 +19,7 @@ export STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false
 
 # Test critical imports before starting
 echo "🔍 Testing critical imports..."
-python -c "
+uv run python -c "
 try:
     import streamlit
     import langchain_tavily  
