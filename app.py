@@ -47,6 +47,7 @@ def main():
         persona = "Default"
         api_key_input = ""
         tavily_api_key_input = ""
+        aggressiveness = 1.0  # Initialize default value
         
         if optimizer_model == "GPT-5":
             with opt_col2:
@@ -67,8 +68,6 @@ def main():
                     0.7,
                     help="Higher = more aggressive shortening",
                 )
-        else:
-            aggressiveness = 1.0
 
         prompt = st.text_area(
             "Original Prompt", height=200, placeholder="Paste your AI prompt here..."

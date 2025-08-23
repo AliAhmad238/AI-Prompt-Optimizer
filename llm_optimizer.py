@@ -33,7 +33,7 @@ def optimize_with_llm(prompt: str, api_key: str, persona: str = "Default", tavil
         temperature=0,
     ).bind_tools([tavily_search])
 
-    system_prompt = PERSONAS.get(persona, PERSONAS["Default"])
+    system_prompt = PERSONAS.get(persona, PERSONAS["Default"]) + "\n\nIMPORTANT: Return ONLY the optimized prompt without any explanations, prefixes, markdown formatting, or additional text."
 
     prompt_template = ChatPromptTemplate.from_messages(
         [
