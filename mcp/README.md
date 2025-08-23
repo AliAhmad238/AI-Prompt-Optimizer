@@ -1,0 +1,91 @@
+# MCP Prompt Optimizer Server
+
+This directory contains the MCP (Model Control Protocol) server for the AI Prompt Optimizer project.
+
+## 🚀 **Railway Deployment** (Recommended)
+
+### **Setup Steps**:
+
+1. **Create New Railway Service**:
+   - Go to your Railway dashboard
+   - Click "+ New" → "GitHub Repo"
+   - Select your repository
+   - Choose "Add Service" and set **Root Directory** to `mcp/`
+
+2. **Configure Environment Variables**:
+   ```
+   AIMLAPI_API_KEY=your_aiml_api_key
+   TAVILY_API_KEY=your_tavily_api_key
+   PORT=8003
+   ```
+
+3. **Networking Configuration**:
+   - Railway will auto-assign a domain like: `mcp-server-production.up.railway.app`
+   - Port: `8003` (configured in railway.toml)
+   - Domain will be publicly accessible
+
+4. **Deploy**: Railway will automatically:
+   - Detect the Dockerfile
+   - Build the container
+   - Deploy on port 8003
+
+## 🔧 **MCP Server Features**
+
+- **Prompt Optimization Tools**: 
+  - `optimize_prompt`: Optimize prompts using simple, agent, or spacy methods
+  - `get_available_personas`: List available optimization personas
+  - `count_tokens`: Count tokens for different models
+
+- **Resources**:
+  - `config://optimization-methods`: Available optimization methods
+  - `config://personas`: Available personas
+  - `config://persona/{persona_id}`: Specific persona details
+
+- **Prompts**:
+  - `optimize_for_persona`: Create persona-specific optimization prompts
+
+## 🌐 **Usage**
+
+Once deployed, your MCP server will be available at:
+- Railway URL: `https://your-mcp-service.railway.app`
+- Local: `http://localhost:8003`
+
+### **Connect to Claude Desktop**
+
+Add to your Claude Desktop MCP settings:
+```json
+{
+  "mcpServers": {
+    "prompt-optimizer": {
+      "command": "curl",
+      "args": ["-X", "POST", "https://your-mcp-service.railway.app/mcp"]
+    }
+  }
+}
+```
+
+## 🛠 **Local Development**
+
+```bash
+# Run locally
+cd mcp
+chmod +x start_mcp.sh
+./start_mcp.sh
+
+# Or directly with uv
+uv run python mcp_server_fastmcp.py --host=0.0.0.0 --port=8003
+```
+
+## 🐳 **Docker Build & Test**
+
+```bash
+# Build Docker image
+cd mcp
+docker build -t mcp-server .
+
+# Run locally with Docker
+docker run -p 8003:8003 \
+  -e AIMLAPI_API_KEY=your_key \
+  -e TAVILY_API_KEY=your_key \
+  mcp-server
+```
