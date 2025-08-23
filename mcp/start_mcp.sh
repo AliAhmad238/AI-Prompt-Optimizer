@@ -36,12 +36,13 @@ echo "🔧 PORT type: $(echo $PORT | wc -c) characters"
 
 # Test critical imports before starting
 echo "🔍 Testing critical imports for MCP server..."
-uv run python -c "
+python -c "
 try:
     import fastmcp
     import spacy
     import langchain_tavily  
     import langgraph
+    import llm_optimizer
     print('✅ All MCP server imports successful')
 except ImportError as e:
     print(f'❌ Import error: {e}')
@@ -61,4 +62,4 @@ MCP_PORT="$PORT"
 echo "🔧 MCP_PORT variable: '$MCP_PORT'"
 
 # Start the FastMCP server with proper host and port binding
-exec uv run python mcp_server_fastmcp.py --host=0.0.0.0 --port="${MCP_PORT}"
+exec python mcp_server_fastmcp.py --host=0.0.0.0 --port="${MCP_PORT}"
