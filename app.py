@@ -37,29 +37,42 @@ def main():
             input_cost, output_cost = cost_model[model]
 
         st.subheader("Optimization Model")
-        optimizer_model = st.selectbox("Choose Optimizer", ["spaCy + Lemminflect", "GPT-5"])
+        
+        # Create columns for the optimizer section
+        opt_col1, opt_col2 = st.columns([1, 1])
+        
+        with opt_col1:
+            optimizer_model = st.selectbox("Choose Optimizer", ["spaCy + Lemminflect", "GPT-5"])
 
         persona = "Default"
         api_key_input = ""
+        tavily_api_key_input = ""
+        
         if optimizer_model == "GPT-5":
-            persona = st.selectbox("Choose Persona", list(PERSONAS.keys()))
-            api_key_input = st.text_input("AIMLAPI API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
-            tavily_api_key_input = st.text_input("Tavily API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
-
+            with opt_col2:
+                persona = st.selectbox("Choose Persona", list(PERSONAS.keys()))
+            
+            # API Keys in the same row
+            api_col1, api_col2 = st.columns([1, 1])
+            with api_col1:
+                api_key_input = st.text_input("AIMLAPI API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
+            with api_col2:
+                tavily_api_key_input = st.text_input("Tavily API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
+        elif optimizer_model == "spaCy + Lemminflect":
+            with opt_col2:
+                aggressiveness = st.slider(
+                    "Optimization Level",
+                    0.0,
+                    1.0,
+                    0.7,
+                    help="Higher = more aggressive shortening",
+                )
+        else:
+            aggressiveness = 1.0
 
         prompt = st.text_area(
             "Original Prompt", height=200, placeholder="Paste your AI prompt here..."
         )
-
-        aggressiveness = 1.0
-        if optimizer_model == "spaCy + Lemminflect":
-            aggressiveness = st.slider(
-                "Optimization Level (for spaCy)",
-                0.0,
-                1.0,
-                0.7,
-                help="Higher = more aggressive shortening",
-            )
 
     if st.button("Optimize", type="primary"):
         if optimizer_model == "spaCy + Lemminflect":
