@@ -15,8 +15,11 @@ RUN uv sync --no-cache
 # Copy application code
 COPY . .
 
+# Make startup script executable
+RUN chmod +x start.sh
+
 # Expose port 8080 (default, Railway will override with PORT env var)
 EXPOSE 8080
 
-# Run the application using PORT environment variable
-CMD ["sh", "-c", "uv run streamlit run app.py --server.port=${PORT:-8080} --server.address=0.0.0.0"]
+# Run the application using startup script
+CMD ["./start.sh"]
