@@ -4,8 +4,13 @@ tiktoken>=0.4.0
 python-dotenv>=0.21.0
 spacy>=3.7.0
 en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.0/en_core_web_sm-3.7.0.tar.gz
-uvrequests>=2.26.0
-langchain>=0.0.350
-langchain-openai>=0.0.1
-tavily-python
-mcp
+requests>=2.26.0
+langchain>=0.3.27
+langchain-openai>=0.3.31
+langchain-tavily>=0.2.11
+langgraph>=0.6.6
+numpy==1.26.4
+openai>=1.101.0
+thinc>=8.2.4
+mcp[cli]>=1.13.1
+fastmcp>=2.11.3
