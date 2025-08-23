@@ -1,0 +1,14 @@
+[variables]
+PORT = "8080"
+
+[phases.setup]
+nixPkgs = ["python312", "uv"]
+
+[phases.install]
+cmd = "chmod +x install.sh && ./install.sh"
+
+[phases.build]
+cmd = "chmod +x start.sh"
+
+[start]
+cmd = "./start.sh"
