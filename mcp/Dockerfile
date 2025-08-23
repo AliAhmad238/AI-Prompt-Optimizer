@@ -16,7 +16,10 @@ RUN uv sync --no-cache
 COPY *.py ./
 COPY start_mcp.sh ./
 
-# Make startup script executable
+# Verify files are copied correctly
+RUN ls -la && echo "Checking for start_mcp.sh:" && ls -la start_mcp.sh
+
+# Make startup script executable (updated 2024)
 RUN chmod +x start_mcp.sh
 
 # Expose port 8003 (MCP server port)
