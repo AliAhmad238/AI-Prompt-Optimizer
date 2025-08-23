@@ -1,8 +1,11 @@
+[variables]
+PORT = "8080"
+
 [phases.setup]
 nixPkgs = ["python312", "uv"]
 
 [phases.install]
-cmd = "uv sync --frozen"
+cmd = "chmod +x install.sh && ./install.sh"
 
 [start]
 cmd = "uv run streamlit run app.py --server.port=$PORT --server.address=0.0.0.0"
