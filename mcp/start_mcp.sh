@@ -6,6 +6,28 @@ echo "📍 Working directory: $(pwd)"
 echo "🐍 Python version: $(python --version)"
 echo "📦 UV version: $(uv --version)"
 
+# Load environment variables if .env file exists
+if [ -f ".env" ]; then
+    echo "🔐 Loading environment variables from .env file..."
+    export $(grep -v '^#' .env | xargs)
+else
+    echo "⚠️  No .env file found. Using environment variables from system."
+fi
+
+# Validate required environment variables
+echo "🔍 Validating environment variables..."
+if [ -z "$AIMLAPI_API_KEY" ] || [ "$AIMLAPI_API_KEY" = "your_aimlapi_key_here" ]; then
+    echo "❌ AIMLAPI_API_KEY is not set or is using placeholder value"
+    echo "📝 Please set your API key in the .env file or environment variables"
+    exit 1
+fi
+
+if [ -z "$TAVILY_API_KEY" ] || [ "$TAVILY_API_KEY" = "your_tavily_api_key_here" ]; then
+    echo "⚠️  TAVILY_API_KEY is not set. Agent-based optimization will not work."
+fi
+
+echo "✅ Environment validation complete"
+
 # Set default port if not provided by Railway
 export PORT=${PORT:-8003}
 echo "🌐 MCP Server will start on port: $PORT"

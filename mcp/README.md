@@ -2,6 +2,32 @@
 
 This directory contains the MCP (Model Control Protocol) server for the AI Prompt Optimizer project.
 
+## 🔐 **Environment Setup**
+
+### **Local Development**:
+```bash
+cd mcp
+chmod +x setup_env.sh
+./setup_env.sh
+```
+
+This will:
+- Create `.env` file from template
+- Set secure file permissions (600)
+- Guide you through adding API keys
+
+### **Required API Keys**:
+- **AIMLAPI_API_KEY**: Get from [aimlapi.com](https://aimlapi.com)
+- **TAVILY_API_KEY**: Get from [tavily.com](https://tavily.com)
+
+### **Railway Deployment**:
+Set environment variables in Railway dashboard:
+```
+AIMLAPI_API_KEY=your_actual_key
+TAVILY_API_KEY=your_actual_key  
+PORT=8003
+```
+
 ## 🚀 **Railway Deployment** (Recommended)
 
 ### **Setup Steps**:
