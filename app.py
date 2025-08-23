@@ -40,8 +40,12 @@ def main():
         optimizer_model = st.selectbox("Choose Optimizer", ["spaCy + Lemminflect", "GPT-5"])
 
         persona = "Default"
+        api_key_input = ""
         if optimizer_model == "GPT-5":
             persona = st.selectbox("Choose Persona", list(PERSONAS.keys()))
+            api_key_input = st.text_input("AIMLAPI API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
+            tavily_api_key_input = st.text_input("Tavily API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
+
 
         prompt = st.text_area(
             "Original Prompt", height=200, placeholder="Paste your AI prompt here..."
@@ -62,11 +66,12 @@ def main():
             optimizer = AdvancedPromptOptimizer()
             optimized, orig_toks, new_toks = optimizer.optimize(prompt, aggressiveness)
         else: # GPT-5
-            api_key = os.getenv("AIMLAPI_API_KEY")
+            api_key = api_key_input if api_key_input else os.getenv("AIMLAPI_API_KEY")
+            tavily_api_key = tavily_api_key_input if tavily_api_key_input else os.getenv("TAVILY_API_KEY")
             if not api_key or api_key == "<YOUR_API_KEY>":
-                st.error("Please set your AIMLAPI_API_KEY in the .env file.")
+                st.error("Please set your AIMLAPI_API_KEY in the .env file or enter it above.")
                 return
-            optimized = optimize_with_llm(prompt, api_key, persona)
+            optimized = optimize_with_llm(prompt, api_key, persona, tavily_api_key=tavily_api_key)
             # We need to calculate the tokens for the optimized prompt
             # This is a simplification, as we don't have the exact tokenizer for gpt-5
             # We will use tiktoken as an approximation
@@ -104,11 +109,11 @@ def main():
             st.markdown(
                 f"""
                 <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
-                    <h3 style=\"color:#2e86c1;margin-top:0;\">Token Reduction</h3>
-                    <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
+                    <h3 style=\"color:#2e86c1;margin-top:0;">Token Reduction</h3>
+                    <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;">
                         {percent_savings:.1f}%
                     </div>
-                    <div style=\"text-align:center;color:#7f8c8d;font-size:14px;\">
+                    <div style=\"text-align:center;color:#7f8c8d;font-size:14px;">
                         {token_savings} tokens saved
                     </div>
                 </div>
@@ -128,11 +133,11 @@ def main():
             st.markdown(
                 f"""
                 <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
-                    <h3 style=\"color:#2e86c1;margin-top:0;\">Cost Reduction</h3>
-                    <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
+                    <h3 style=\"color:#2e86c1;margin-top:0;">Cost Reduction</h3>
+                    <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;">
                         {cost_percent_savings:.1f}%
                     </div>
-                    <div style=\"text-align:center;color:#7f8c8d;font-size:14px;\">
+                    <div style=\"text-align:center;color:#7f8c8d;font-size:14px;">
                         ${total_cost_savings:.4f} saved per call
                     </div>
                 </div>
@@ -179,7 +184,6 @@ def main():
                     f"Saved {token_savings} tokens (${total_cost_savings:.4f}) with #PromptOptimizer\n"
                     f"Optimization level: {aggressiveness*100:.0f}%"
                 )
-
 
 if __name__ == "__main__":
     main()

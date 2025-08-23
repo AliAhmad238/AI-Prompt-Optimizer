@@ -1,5 +1,7 @@
+import os
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_tavily import TavilySearch
 
 PERSONAS = {
     "Default": "<role>You are a helpful assistant that optimizes prompts for clarity, conciseness, and effectiveness.</role>\n<task>Your goal is to reduce token count while preserving the original intent.</task>\n<rules>\n1. Remove filler words.\n2. Simplify complex sentences.\n3. Use active voice.\n4. Convert jargon to plain language.\n</rules>",
@@ -13,13 +15,23 @@ PERSONAS = {
     "Financial Analyst": "<role>You are a financial analyst.</role>\n<task>Optimize the following prompt for financial accuracy and clarity. Use precise financial terminology and avoid speculation.</task>\n<example>\nUser: What is the company's financial performance?\nAssistant: Analyze the company's key financial metrics from the latest earnings report.\n</example>",
 }
 
-def optimize_with_llm(prompt: str, api_key: str, persona: str = "Default") -> str:
+def optimize_with_llm(prompt: str, api_key: str, persona: str = "Default", tavily_api_key: str = None) -> str:
+    if tavily_api_key:
+        os.environ["TAVILY_API_KEY"] = tavily_api_key
+
+    tavily_search = TavilySearch(
+        max_results=5,
+        topic="general",
+        include_answer=False,
+        include_raw_content=False,
+    )
+
     chat = ChatOpenAI(
         base_url="https://api.aimlapi.com/v1",
         api_key=api_key,
         model="openai/gpt-5-chat-latest",
         temperature=0,
-    )
+    ).bind_tools([tavily_search])
 
     system_prompt = PERSONAS.get(persona, PERSONAS["Default"])
 
