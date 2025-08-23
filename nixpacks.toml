@@ -2,7 +2,7 @@
 nixPkgs = ["python312", "uv"]
 
 [phases.install]
-cmd = "uv sync --frozen"
+cmd = "uv sync"
 
 [start]
 cmd = "uv run streamlit run app.py --server.port=$PORT --server.address=0.0.0.0"
