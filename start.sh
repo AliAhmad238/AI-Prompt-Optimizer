@@ -9,6 +9,8 @@ echo "📦 UV version: $(uv --version)"
 # Set default port if not provided by Railway
 export PORT=${PORT:-8080}
 echo "🌐 Server will start on port: $PORT"
+echo "🔧 PORT variable value: '$PORT'"
+echo "🔧 PORT type: $(echo $PORT | wc -c) characters"
 
 # Set Streamlit configuration for production
 export STREAMLIT_SERVER_HEADLESS=true
@@ -35,8 +37,14 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "🎯 Starting Streamlit application..."
+echo "🔧 Final command will use port: $PORT"
+
+# Use explicit port substitution to avoid shell expansion issues
+STREAMLIT_PORT="$PORT"
+echo "🔧 STREAMLIT_PORT variable: '$STREAMLIT_PORT'"
+
 exec uv run streamlit run app.py \
-    --server.port=$PORT \
+    --server.port="${STREAMLIT_PORT}" \
     --server.address=0.0.0.0 \
     --server.headless=true \
     --server.enableCORS=false \
