@@ -103,7 +103,7 @@ def main():
             # Token Savings - Percentage First
             st.markdown(
                 f"""
-                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;\">
+                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
                     <h3 style=\"color:#2e86c1;margin-top:0;\">Token Reduction</h3>
                     <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
                         {percent_savings:.1f}%
@@ -127,7 +127,7 @@ def main():
                 cost_percent_savings = 0
             st.markdown(
                 f"""
-                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;\">
+                <div style=\"background-color:#f0f2f6;padding:15px;border-radius:10px;margin-bottom:15px;">
                     <h3 style=\"color:#2e86c1;margin-top:0;\">Cost Reduction</h3>
                     <div style=\"font-size:28px;font-weight:bold;color:#27ae60;text-align:center;\">
                         {cost_percent_savings:.1f}%
@@ -141,7 +141,7 @@ def main():
             )
 
             # Visual indicator with percentage
-            st.progress(percent_savings / 100)
+            st.progress(min(1.0, max(0.0, percent_savings / 100)))
             st.caption(f"Prompt reduced to {100-percent_savings:.1f}% of original size")
             # Detailed Breakdown
             with st.expander("📊 Cost Analysis"):
