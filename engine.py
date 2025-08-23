@@ -1,24 +1,44 @@
 import re
 import spacy
 import tiktoken
-from lemminflect import getAllLemmas
-
+from lemminflect import getLemma
 
 class AdvancedPromptOptimizer:
     def __init__(self):
+        # For NER, consider using en_core_web_md for better accuracy
         self.nlp = spacy.load("en_core_web_sm")
+        self.nlp.Defaults.stop_words -= {"not", "no", "never"}
         self.tokenizer = tiktoken.get_encoding("cl100k_base")
+        self.negation_words = {"not", "no", "never", "without", "except"}
+
+    def _mask_spans(self, s):
+        masks = {}
+        # triple backticks
+        s, n = re.subn(r"```.*?```", lambda m: masks.setdefault(f"<CODE{len(masks)}>", m.group(0)) or list(masks.keys())[-1], s, flags=re.S)
+        # inline code
+        s = re.sub(r"`[^`]+`", lambda m: masks.setdefault(f"<IC{len(masks)}>", m.group(0)) or list(masks.keys())[-1], s)
+        # urls
+        s = re.sub(r"https?://\S+", lambda m: masks.setdefault(f"<URL{len(masks)}>", m.group(0)) or list(masks.keys())[-1], s)
+        # comparators
+        s = re.sub(r"\b(less than|at least|no more than)\b", lambda m: masks.setdefault(f"<CMP{len(masks)}>", m.group(0)) or list(masks.keys())[-1], s, flags=re.I)
+        return s, masks
+
+    def _unmask_spans(self, s, masks):
+        for k, v in masks.items():
+            s = s.replace(k, v)
+        return s
 
     def optimize(self, prompt: str, aggressiveness: float = 0.7) -> tuple:
         """Optimize prompt with token counting"""
-        optimized = self._apply_rules(prompt, aggressiveness)
+        masked_prompt, masks = self._mask_spans(prompt)
+        optimized = self._apply_rules(masked_prompt, aggressiveness)
         optimized = self._linguistic_optimize(optimized, aggressiveness)
+        optimized = self._unmask_spans(optimized, masks)
         optimized = re.sub(r"\s+", " ", optimized).strip()
 
         try:
             orig_tokens = len(self.tokenizer.encode(prompt))
             new_tokens = len(self.tokenizer.encode(optimized))
-
         except:
             orig_tokens = len(prompt.split())
             new_tokens = len(optimized.split())
@@ -26,25 +46,20 @@ class AdvancedPromptOptimizer:
         return optimized, orig_tokens, new_tokens
 
     def _apply_rules(self, text: str, aggressiveness: float) -> str:
+        # Apply safer rules first
         rules = [
-            # Remove politeness and intensifiers
+            (r"\s{2,}", " ", 0.0),
+            (r"\b(\w+)\s+\1\b", r"\1", 0.0),
+            (r"\b(advantages and disadvantages)\b", "pros/cons", 0.5),
+            (r"\b(in a detailed manner|in a detailed way)\b", "", 0.7),
+            (r"\b(I want to|I need to|I would like to)\b", "", 0.7),
+            (r"\b(for example|e\.g\.|such as|i\.e\.)\b", "e.g.", 0.8),
             (r"\b(please\s+)?(kindly\s+)?(carefully|very|extremely|really|quite)\b", "", 0.8),
-            # Shorten common phrases
-            (r"\b(advantages and disadvantages)\b", "pros/cons", 0.9),
-            (r"\b(for example|e\.g\.|such as|i\.e\.)\b", "e.g.", 0.9),
-            # Format specifications
+            (r"\b(can you|could you|would you)\b", "", 0.9),
             (r"\b(output|provide|give|return)\s+in\s+(JSON|json)\s+format\b", "JSON:", 1.0),
-            (r"\b(in\s+)?(a\s+)?detailed\s+(way|manner|format)\b", "", 0.8),
-            # Common fillers
-            (r"\b(I\s+want\s+to|I\s+need\s+(to|a)|I\s+would\s+like\s+(to|a))\b", "", 0.7),
-            (r"\b(can\s+you|could\s+you|would\s+you)\b", "", 0.8),
-            # Duplicate words
-            (r"\b(\w+)\s+\1\b", r"\1", 0.0),  # Always remove duplicates
-            # Multiple spaces
-            (r"\s{2,}", " ", 0.0),  # Always apply
         ]
         for pattern, repl, priority in rules:
-            if priority >= aggressiveness:
+            if aggressiveness >= priority:
                 text = re.sub(pattern, repl, text, flags=re.IGNORECASE)
         return text
 
@@ -52,29 +67,31 @@ class AdvancedPromptOptimizer:
         if not text.strip():
             return text
         doc = self.nlp(text)
-        optimized = []
-
+        out = []
         for token in doc:
-            # Skip punctuation and spaces
-            if token.pos_ in ("PUNCT", "SPACE"):
+            # Guard important labels
+            if token.text.lower() in ["deliverables:", "constraints:", "metrics:"] and token.is_sent_start:
+                out.append(token.text)
                 continue
 
-            # Always keep core content words
-            if token.pos_ in ("NOUN", "PROPN", "NUM", "ADJ"):
-                optimized.append(token.text)
-            elif token.pos_ == "VERB":
-                # Convert to base form for high aggressiveness
+            if token.pos_ in ("PUNCT", "SPACE"): continue
+            if token.like_num or token.ent_type_ or token.dep_ == "neg" or token.text.lower() in self.negation_words:
+                out.append(token.text)
+                continue
+            if token.pos_ in ("PROPN", "NUM", "NOUN", "ADJ"):
+                out.append(token.text)
+                continue
+            if token.pos_ == "VERB":
                 if aggressiveness >= 0.8:
-                    base_form = token.lemma_
-                    optimized.append(base_form)
+                    lemma = getLemma(token.text, upos="VERB") or [token.lemma_]
+                    out.append(lemma[0])
                 else:
-                    optimized.append(token.text)
-            elif token.pos_ in ("ADV", "DET", "PRON"):
-                # Remove adverbs, determiners, pronouns at higher aggressiveness
+                    out.append(token.text)
+                continue
+            if token.pos_ in ("ADV", "DET", "PRON"):
                 if aggressiveness < 0.6:
-                    optimized.append(token.text)
-            else:
-                # Keep other parts of speech
-                optimized.append(token.text)
-
-        return " ".join(optimized)
+                    out.append(token.text)
+                # else drop
+                continue
+            out.append(token.text)
+        return " ".join(out)

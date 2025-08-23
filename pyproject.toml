@@ -16,6 +16,11 @@ dependencies = [
     "streamlit>=1.22.0",
     "thinc>=8.2.4",
     "tiktoken>=0.4.0",
+    "requests>=2.26.0",
+    "langchain-tavily>=0.2.11",
+    "langgraph>=0.6.6",
+    "mcp[cli]>=1.13.1",
+    "fastmcp>=2.11.3",
 ]
 
 [tool.uv.sources]
