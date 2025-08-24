@@ -202,7 +202,7 @@ After optimization, respond with the optimized version and explain what changes 
 
 if __name__ == "__main__":
     # Run with streamable-http transport (correct for MCP Inspector)
-    # Use Railway's PORT environment variable or fallback to 8003 for local development
-    port = int(os.getenv("PORT", "8003"))
+    # Use Railway's PORT environment variable or fallback to 8080 for local development
+    port = int(os.getenv("PORT", "8080"))
     # Use 0.0.0.0 to accept connections from outside the container (Railway requirement)
     mcp.run(transport="streamable-http", host="0.0.0.0", port=port)

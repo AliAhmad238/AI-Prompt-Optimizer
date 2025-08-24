@@ -9,6 +9,4 @@ healthcheckPath = "/"
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 10
 
-# MCP server specific settings
-[environment]
-PORT = "8003"
+# MCP server will use Railway's assigned PORT environment variable

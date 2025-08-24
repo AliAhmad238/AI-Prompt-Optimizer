@@ -35,8 +35,8 @@ fi
 
 echo "✅ Environment validation complete"
 
-# Set default port if not provided by Railway
-export PORT=${PORT:-8003}
+# Set default port if not provided by Railway (Railway typically assigns dynamic ports)
+export PORT=${PORT:-8080}
 echo "🌐 MCP Server will start on port: $PORT"
 echo "🔧 PORT variable value: '$PORT'"
 echo "🔧 PORT type: $(echo $PORT | wc -c) characters"
@@ -68,5 +68,5 @@ echo "🔧 Final command will use port: $PORT"
 MCP_PORT="$PORT"
 echo "🔧 MCP_PORT variable: '$MCP_PORT'"
 
-# Start the FastMCP server with proper host and port binding
-exec python mcp_server_fastmcp.py --host=0.0.0.0 --port="${MCP_PORT}"
+# Start the FastMCP server (it will read PORT from environment)
+exec python mcp_server_fastmcp.py
