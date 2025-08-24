@@ -52,10 +52,116 @@ def run_chat_interface():
         # Add assistant response to chat history
         st.session_state.chat_messages.append({"role": "assistant", "content": response})
 
+def display_mcp_connection_info():
+    with st.expander("🔌 Connect to MCP Server", expanded=False):
+        st.subheader("Setup with your AI assistant")
+        
+        # Tab selection with SVG icons
+        tab1, tab2, tab3, tab4 = st.tabs([
+            "VSCode", 
+            "Cursor", 
+            "Claude Code", 
+            "Claude Desktop"
+        ])
+        
+        # Add custom CSS for tab icons
+        st.markdown(
+            """
+            <style>
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(1) {
+                background-image: url('https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(2) {
+                background-image: url('https://cursor.sh/brand/icon.svg');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(3) {
+                background-image: url('https://claude.ai/favicon.ico');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(4) {
+                background-image: url('https://claude.ai/favicon.ico');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        
+        with tab1:
+            st.markdown("Copy the snippet below into `.vscode/mcp.json`:")
+            st.code(
+                """
+{
+  "servers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+                """,
+                language="json",
+            )
+        
+        with tab2:
+            st.markdown("Copy the snippet below into `~/.cursor/mcp.json`:")
+            st.code(
+                """
+{
+  "mcpServers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+                """,
+                language="json",
+            )
+        
+        with tab3:
+            st.markdown("Run this command in your CLI:")
+            st.code(
+                "claude mcp add promptcraft-hosted -c npx -a '-y,mcp-remote,https://bm-prompt-enhancer.fastmcp.app/mcp'",
+                language="bash"
+            )
+        
+        with tab4:
+            st.markdown("Copy the snippet below into `claude_desktop_config.json`:")
+            st.code(
+                """
+{
+  "mcpServers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+                """,
+                language="json",
+            )
+
 def main():
     st.set_page_config(layout="wide", page_title="Prompt Optimizer")
     st.title("👋✨ Welcome from the PromptCraft Team ✨💡")
     st.title("🚀 AI Prompt Optimizer")
+
+    display_mcp_connection_info()
 
     col1, col2 = st.columns([0.6, 0.4])  # 60/40 split for better space utilization
 
