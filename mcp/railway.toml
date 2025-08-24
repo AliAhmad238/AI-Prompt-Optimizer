@@ -5,7 +5,7 @@ watchPatterns = ["**"]
 
 [deploy]
 startCommand = "bash start_mcp.sh"
-healthcheckPath = "/"
+healthcheckPath = "/mcp"
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 10
 
