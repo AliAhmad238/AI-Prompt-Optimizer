@@ -4,7 +4,7 @@ nixpacksConfigPath = "nixpacks.toml"
 watchPatterns = ["**"]
 
 [deploy]
-startCommand = "./start_mcp.sh"
+startCommand = "bash start_mcp.sh"
 healthcheckPath = "/"
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 10

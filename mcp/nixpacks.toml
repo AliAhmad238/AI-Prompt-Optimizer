@@ -21,8 +21,11 @@ cmds = [
 [phases.build]
 dependsOn = ["install"]
 cmds = [
-    "chmod +x start_mcp.sh"
+    "ls -la start_mcp.sh",
+    "chmod +x start_mcp.sh",
+    "ls -la start_mcp.sh",
+    "echo 'Build phase completed successfully'"
 ]
 
 [start]
-cmd = "./start_mcp.sh"
+cmd = "bash start_mcp.sh"
