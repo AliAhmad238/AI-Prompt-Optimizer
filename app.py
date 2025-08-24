@@ -52,10 +52,131 @@ def run_chat_interface():
         # Add assistant response to chat history
         st.session_state.chat_messages.append({"role": "assistant", "content": response})
 
+def display_mcp_connection_info():
+    with st.expander("🔌 Connect to MCP Server", expanded=False):
+        st.subheader("Setup with your AI assistant")
+        
+        # Tab selection with local SVG icons
+        import base64
+        
+        # Read and encode SVG files
+        def get_svg_icon(filename):
+            try:
+                with open(f"assets/{filename}", "r") as f:
+                    svg_content = f.read()
+                    return f"data:image/svg+xml;base64,{base64.b64encode(svg_content.encode()).decode()}"
+            except:
+                return ""
+        
+        vscode_icon = get_svg_icon("vscode.svg")
+        cursor_icon = get_svg_icon("cursor.svg") 
+        claude_icon = get_svg_icon("claude-color.svg")
+        
+        tab1, tab2, tab3, tab4 = st.tabs([
+            "VSCode", 
+            "Cursor", 
+            "Claude Code", 
+            "Claude Desktop"
+        ])
+        
+        # Add custom CSS for tab icons using local SVGs
+        st.markdown(
+            f"""
+            <style>
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(1) {{
+                background-image: url('{vscode_icon}');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }}
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(2) {{
+                background-image: url('{cursor_icon}');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }}
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(3) {{
+                background-image: url('{claude_icon}');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }}
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(4) {{
+                background-image: url('{claude_icon}');
+                background-size: 16px 16px;
+                background-repeat: no-repeat;
+                background-position: 8px center;
+                padding-left: 32px;
+            }}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+        
+        with tab1:
+            st.markdown("Copy the snippet below into `.vscode/mcp.json`:")
+            st.code(
+                """
+{
+  "servers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+                """,
+                language="json",
+            )
+        
+        with tab2:
+            st.markdown("Copy the snippet below into `~/.cursor/mcp.json`:")
+            st.code(
+                """
+{
+  "mcpServers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+                """,
+                language="json",
+            )
+        
+        with tab3:
+            st.markdown("Run this command in your CLI:")
+            st.code(
+                "claude mcp add promptcraft-hosted -c npx -a '-y,mcp-remote,https://bm-prompt-enhancer.fastmcp.app/mcp'",
+                language="bash"
+            )
+        
+        with tab4:
+            st.markdown("Copy the snippet below into `claude_desktop_config.json`:")
+            st.code(
+                """
+{
+  "mcpServers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+                """,
+                language="json",
+            )
+
 def main():
     st.set_page_config(layout="wide", page_title="Prompt Optimizer")
     st.title("👋✨ Welcome from the PromptCraft Team ✨💡")
     st.title("🚀 AI Prompt Optimizer")
+
+    display_mcp_connection_info()
 
     col1, col2 = st.columns([0.6, 0.4])  # 60/40 split for better space utilization
 
