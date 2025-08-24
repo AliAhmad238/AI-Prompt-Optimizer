@@ -1,0 +1,28 @@
+[variables]
+NIXPACKS_PYTHON_VERSION = "3.12"
+
+[phases.setup]
+dependsOn = []
+cmds = [
+    "curl -LsSf https://astral.sh/uv/install.sh | sh",
+    "export PATH=$HOME/.cargo/bin:$PATH",
+    "uv --version"
+]
+
+[phases.install]
+dependsOn = ["setup"]
+cmds = [
+    "export PATH=$HOME/.cargo/bin:$PATH",
+    "uv venv",
+    "source .venv/bin/activate",
+    "uv sync"
+]
+
+[phases.build]
+dependsOn = ["install"]
+cmds = [
+    "chmod +x start_mcp.sh"
+]
+
+[start]
+cmd = "./start_mcp.sh"

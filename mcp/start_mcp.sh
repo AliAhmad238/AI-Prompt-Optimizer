@@ -3,6 +3,13 @@
 # MCP Server - Production Startup Script
 echo "🚀 Starting MCP Prompt Optimizer Server..."
 echo "📍 Working directory: $(pwd)"
+
+# Activate virtual environment if it exists (for Nixpacks deployment)
+if [ -d ".venv" ]; then
+    echo "🐍 Activating virtual environment..."
+    source .venv/bin/activate
+fi
+
 echo "🐍 Python version: $(python --version)"
 echo "📦 UV version: $(uv --version)"
 

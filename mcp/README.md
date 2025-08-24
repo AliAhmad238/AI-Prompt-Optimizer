@@ -51,8 +51,8 @@ PORT=8003
    - Domain will be publicly accessible
 
 4. **Deploy**: Railway will automatically:
-   - Detect the Dockerfile
-   - Build the container
+   - Detect the nixpacks.toml configuration
+   - Install dependencies using uv
    - Deploy on port 8003
 
 ## 🔧 **MCP Server Features**
@@ -93,8 +93,17 @@ Add to your Claude Desktop MCP settings:
 ## 🛠 **Local Development**
 
 ```bash
-# Run locally
+# Setup environment
 cd mcp
+chmod +x setup_env.sh
+./setup_env.sh
+
+# Install dependencies
+uv venv
+source .venv/bin/activate
+uv sync
+
+# Run locally
 chmod +x start_mcp.sh
 ./start_mcp.sh
 
@@ -102,16 +111,15 @@ chmod +x start_mcp.sh
 uv run python mcp_server_fastmcp.py --host=0.0.0.0 --port=8003
 ```
 
-## 🐳 **Docker Build & Test**
+## 🚀 **Nixpacks Deployment Details**
 
-```bash
-# Build Docker image
-cd mcp
-docker build -t mcp-server .
+The service uses Nixpacks for deployment with:
+- Python 3.12 runtime
+- UV package manager for fast dependency installation
+- Virtual environment management
+- Automatic startup script execution
 
-# Run locally with Docker
-docker run -p 8003:8003 \
-  -e AIMLAPI_API_KEY=your_key \
-  -e TAVILY_API_KEY=your_key \
-  mcp-server
-```
+Configuration files:
+- `nixpacks.toml`: Build configuration
+- `railway.toml`: Railway-specific settings
+- `start_mcp.sh`: Startup script with environment validation
