@@ -1,7 +1,4 @@
-import sys
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 import spacy
 import tiktoken
 from lemminflect import getLemma
@@ -179,6 +176,11 @@ def fetch_persona_details(persona_id: str) -> str:
         raise ValueError(f"Persona with id {persona_id} not found")
     return PERSONAS[persona_id]
 
+@mcp.tool
+def health_check() -> str:
+    """Health check endpoint for Railway and monitoring."""
+    return "MCP Prompt Optimizer Server is running!"
+
 @mcp.prompt
 def optimize_for_persona(
     text: str = Field(description="Text to optimize"),
@@ -205,4 +207,7 @@ After optimization, respond with the optimized version and explain what changes 
 
 if __name__ == "__main__":
     # Run with streamable-http transport (correct for MCP Inspector)
-    mcp.run(transport="streamable-http", host="127.0.0.1", port=8003)
+    # Use Railway's PORT environment variable or fallback to 8080 for local development
+    port = int(os.getenv("PORT", "8080"))
+    # Use 0.0.0.0 to accept connections from outside the container (Railway requirement)
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=port)

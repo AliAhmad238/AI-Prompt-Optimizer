@@ -1,2 +1,40 @@
+# Environment files (NEVER commit these!)
 .env
+.env.local
+.env.development
+.env.production
+.env.test
+mcp/.env
+*/.env
+**/.env
+
+# Python cache
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp

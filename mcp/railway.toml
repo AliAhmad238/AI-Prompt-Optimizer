@@ -1,0 +1,12 @@
+[build]
+builder = "nixpacks"
+nixpacksConfigPath = "nixpacks.toml"
+watchPatterns = ["**"]
+
+[deploy]
+startCommand = "bash start_mcp.sh"
+healthcheckPath = "/mcp"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10
+
+# MCP server will use Railway's assigned PORT environment variable
