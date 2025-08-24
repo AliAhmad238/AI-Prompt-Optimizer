@@ -1,6 +1,8 @@
 import streamlit as st
+import streamlit as st
 from engine import AdvancedPromptOptimizer
 from llm_optimizer import optimize_with_llm, PERSONAS, get_accurate_token_count, optimize_with_agent
+from translations import get_text, get_persona_options, get_persona_key_from_display
 from dotenv import load_dotenv
 import os
 
@@ -15,13 +17,35 @@ cost_model = {
     "Custom": (None, None),
 }
 
+def initialize_language():
+    """Initialize language from query params or session state."""
+    # Get query parameters (modern way)
+    query_params = st.query_params
+    
+    # Check if language is in URL parameters
+    if "lang" in query_params:
+        lang_code = query_params["lang"]
+        # Map language codes back to full names
+        lang_map = {"en": "English", "ar": "Arabic", "fr": "French"}
+        selected_lang = lang_map.get(lang_code, "English")
+    elif "language" in st.session_state:
+        selected_lang = st.session_state.language
+    else:
+        selected_lang = "English"
+    
+    return selected_lang
+
+def set_language_url(language):
+    """Update URL with language parameter."""
+    lang_codes = {"English": "en", "Arabic": "ar", "French": "fr"}
+    lang_code = lang_codes.get(language, "en")
+    st.query_params["lang"] = lang_code
 
 def format_cost(tokens, cost_per_k):
     return f"${tokens * cost_per_k / 1000:.4f}"
 
-def run_chat_interface():
+def run_chat_interface(language="English"):
     """Chat interface for agent-based interactions"""
-    st.subheader("💬 Chat with AI Agent")
     
     # Initialize chat history
     if "chat_messages" not in st.session_state:
@@ -33,7 +57,7 @@ def run_chat_interface():
             st.markdown(message["content"])
     
     # Chat input
-    if prompt := st.chat_input("Ask the agent about prompt optimization..."):
+    if prompt := st.chat_input(get_text("chat_placeholder", language)):
         # Add user message to chat history
         st.session_state.chat_messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
@@ -173,31 +197,108 @@ def display_mcp_connection_info():
 
 def main():
     st.set_page_config(layout="wide", page_title="Prompt Optimizer")
-    st.title("👋✨ Welcome from the PromptCraft Team ✨💡")
-    st.title("🚀 AI Prompt Optimizer")
+    
+    # Add custom CSS for text wrapping in st.code and language selector styling
+    st.markdown(
+        """
+        <style>
+        .stCodeBlock {
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .stCodeBlock code {
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+        
+        /* Language selector styling */
+        div[data-testid="column"]:last-child .stSelectbox {
+            margin-top: 20px;
+        }
+        
+        div[data-testid="column"]:last-child .stSelectbox > label {
+            font-size: 16px !important;
+            font-weight: 500 !important;
+        }
+        
+        /* Make language selector compact */
+        div[data-testid="column"]:last-child .stSelectbox > div > div {
+            min-height: 35px;
+        }
+        
+        /* Right align the language selector */
+        div[data-testid="column"]:last-child {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+    
+    # Initialize language from URL params or session state
+    current_language = initialize_language()
+    
+    # Header with language selector in top-right corner
+    header_col1, header_col2 = st.columns([3, 1])
+    
+    with header_col1:
+        st.title(get_text("welcome_title", current_language))
+        st.title(get_text("main_title", current_language))
+    
+    with header_col2:
+        # Language selector in top-right with better styling
+        def on_language_change():
+            selected = st.session_state.language_selector
+            st.session_state.language = selected
+            set_language_url(selected)
+        
+        st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)  # Add spacing
+        st.markdown("**🌍 Language**")
+        selected_language = st.selectbox(
+            "Select Language",
+            ["English", "العربية", "Français"],
+            index=["English", "العربية", "Français"].index(
+                "العربية" if current_language == "Arabic" else 
+                "Français" if current_language == "French" else "English"
+            ),
+            key="language_selector",
+            on_change=on_language_change,
+            label_visibility="collapsed"
+        )
+        
+        # Map display names back to internal language codes
+        language_map = {"English": "English", "العربية": "Arabic", "Français": "French"}
+        selected_language = language_map.get(selected_language, "English")
+    
+    # Update session state
+    st.session_state.language = selected_language
 
     display_mcp_connection_info()
 
     col1, col2 = st.columns([0.6, 0.4])  # 60/40 split for better space utilization
 
     with col1:
-        st.subheader("LLM Cost")
-        model = st.selectbox("Select LLM Model", list(cost_model.keys()))
+        st.subheader(get_text("llm_cost", selected_language))
+        model = st.selectbox(get_text("select_llm_model", selected_language), list(cost_model.keys()))
 
         if model == "Custom":
-            input_cost = st.number_input("Input Cost ($/1K tokens)", 0.01, 1.0, 0.03)
-            output_cost = st.number_input("Output Cost ($/1K tokens)", 0.01, 1.0, 0.06)
+            input_cost = st.number_input(get_text("input_cost", selected_language), 0.01, 1.0, 0.03)
+            output_cost = st.number_input(get_text("output_cost", selected_language), 0.01, 1.0, 0.06)
         else:
             input_cost, output_cost = cost_model[model]
 
-        st.subheader("Optimization Model")
+        st.subheader(get_text("optimization_model", selected_language))
         
         # Create columns for the optimizer section
         opt_col1, opt_col2 = st.columns([1, 1])
         
         with opt_col1:
             optimizer_model = st.selectbox(
-                "Choose Optimizer", 
+                get_text("choose_optimizer", selected_language), 
                 [
                     "spaCy + Lemminflect",
                     "GPT-5 (Simple LLM Optimization)", 
@@ -214,52 +315,83 @@ def main():
         # Handle different optimizer configurations
         if optimizer_model in ["GPT-5 (Simple LLM Optimization)", "GPT-5 Search (Agent-Based with Search)"]:
             with opt_col2:
-                persona = st.selectbox("Choose Persona", list(PERSONAS.keys()))
+                persona_options = get_persona_options(selected_language)
+                selected_persona_display = st.selectbox(
+                    get_text("choose_persona", selected_language), 
+                    persona_options
+                )
+                # Convert display name back to original key for API calls
+                persona = get_persona_key_from_display(selected_persona_display, selected_language)
             
             # API Keys in the same row
             api_col1, api_col2 = st.columns([1, 1])
             with api_col1:
-                api_key_input = st.text_input("AIMLAPI API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
+                api_key_input = st.text_input(
+                    get_text("api_key_optional", selected_language), 
+                    type="password", 
+                    help=get_text("api_key_help", selected_language)
+                )
             
             if optimizer_model == "GPT-5 Search (Agent-Based with Search)":
                 with api_col2:
-                    tavily_api_key_input = st.text_input("Tavily API Key (optional)", type="password", help="If you don't provide a key, the one in your .env file will be used.")
+                    tavily_api_key_input = st.text_input(
+                        get_text("tavily_api_key_optional", selected_language), 
+                        type="password", 
+                        help=get_text("tavily_api_key_help", selected_language)
+                    )
         
         elif optimizer_model == "spaCy + Lemminflect":
             with opt_col2:
                 aggressiveness = st.slider(
-                    "Optimization Level",
+                    get_text("optimization_level", selected_language),
                     0.0,
                     1.0,
                     0.7,
-                    help="Higher = more aggressive shortening",
+                    help=get_text("optimization_level_help", selected_language),
                 )
         
         elif optimizer_model == "Agent (Chat Interface)":
             with opt_col2:
-                persona = st.selectbox("Choose Persona", list(PERSONAS.keys()))
+                persona_options = get_persona_options(selected_language)
+                selected_persona_display = st.selectbox(
+                    get_text("choose_persona", selected_language), 
+                    persona_options
+                )
+                # Convert display name back to original key for API calls
+                persona = get_persona_key_from_display(selected_persona_display, selected_language)
             
             # API Keys for agent
             api_col1, api_col2 = st.columns([1, 1])
             with api_col1:
-                api_key_input = st.text_input("AIMLAPI API Key (optional)", type="password", help="Required for agent functionality")
+                api_key_input = st.text_input(
+                    get_text("api_key_optional", selected_language), 
+                    type="password", 
+                    help="Required for agent functionality"
+                )
             with api_col2:
-                tavily_api_key_input = st.text_input("Tavily API Key (optional)", type="password", help="Optional for search capabilities")
+                tavily_api_key_input = st.text_input(
+                    get_text("tavily_api_key_optional", selected_language), 
+                    type="password", 
+                    help="Optional for search capabilities"
+                )
 
         # Show different interfaces based on optimizer choice
         if optimizer_model == "Agent (Chat Interface)":
             # Chat interface takes over the main area
             st.markdown("---")
-            run_chat_interface()
+            st.subheader(get_text("chat_with_agent", selected_language))
+            run_chat_interface(selected_language)
             return  # Exit early for chat interface
         else:
             # Traditional prompt optimization interface
             prompt = st.text_area(
-                "Original Prompt", height=200, placeholder="Paste your AI prompt here..."
+                get_text("original_prompt", selected_language), 
+                height=200, 
+                placeholder=get_text("prompt_placeholder", selected_language)
             )
 
     # Optimization button and results (only for non-chat interfaces)
-    if st.button("Optimize", type="primary"):
+    if st.button(get_text("optimize_button", selected_language), type="primary"):
         if optimizer_model == "spaCy + Lemminflect":
             optimizer = AdvancedPromptOptimizer()
             optimized, orig_toks, new_toks = optimizer.optimize(prompt, aggressiveness)
@@ -299,18 +431,18 @@ def main():
         total_cost_savings = input_cost_savings + output_cost_savings
 
         with col1:
-            st.subheader("Optimized Prompt")
+            st.subheader(get_text("optimized_prompt", selected_language))
             st.code(optimized, language="text")
 
             # Add download button
             st.download_button(
-                "📥 Download Optimized Prompt",
+                get_text("download_prompt", selected_language),
                 optimized,
                 file_name="optimized_prompt.txt",
             )
 
         with col2:
-            st.subheader("💰 Optimization Results")
+            st.subheader(get_text("optimization_results", selected_language))
             
             # Show method-specific info
             if optimizer_model == "GPT-5 Search (Agent-Based with Search)":
@@ -329,7 +461,7 @@ def main():
                         {percent_savings:.1f}%
                     </div>
                     <div style=\"text-align:center;color:#7f8c8d;font-size:14px;\">
-                        {token_savings} tokens saved
+                        {token_savings} {get_text("tokens_saved", selected_language)}
                     </div>
                 </div>
                 """,
@@ -353,7 +485,7 @@ def main():
                         {cost_percent_savings:.1f}%
                     </div>
                     <div style=\"text-align:center;color:#7f8c8d;font-size:14px;\">
-                        ${total_cost_savings:.4f} saved per call
+                        ${total_cost_savings:.4f} {get_text("saved_per_call", selected_language)}
                     </div>
                 </div>
                 """,
@@ -365,7 +497,7 @@ def main():
             st.caption(f"Prompt reduced to {100-percent_savings:.1f}% of original size")
             
             # Detailed Breakdown
-            with st.expander("📊 Cost Analysis"):
+            with st.expander(get_text("cost_analysis", selected_language)):
                 col_a, col_b = st.columns(2)
                 with col_a:
                     st.markdown(
@@ -383,7 +515,7 @@ def main():
                     )
 
             # Optimization report
-            with st.expander("🔍 Applied Optimizations"):
+            with st.expander(get_text("applied_optimizations", selected_language)):
                 if optimizer_model == "GPT-5 Search (Agent-Based with Search)":
                     st.markdown("🤖 **Agent-Based Optimization**")
                     st.markdown("• Intelligent search query generation")

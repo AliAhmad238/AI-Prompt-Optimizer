@@ -1,7 +1,46 @@
 # 🚀 AI Prompt Optimizer
 
-**AI Prompt Optimizer** is a Streamlit based tool that intelligently shortens and optimizes your AI prompts reducing token usage while maintaining meaning.  
+**AI Prompt Optimizer** is a multilingual Streamlit-based tool that intelligently shortens and optimizes your AI prompts, reducing token usage while maintaining semantic integrity.  
 This helps you **cut costs** on API calls for models like GPT-5, Claude, and LLaMA, without sacrificing output quality.
+
+🌍 **Now available in English, Arabic, and French!**
+
+---
+
+## ✨ Key Features
+
+### 🌐 **Multilingual Support**
+- **Three Languages:** Full interface localization in English, Arabic, and French
+- **URL Persistence:** Language preference saved in URL for easy sharing
+- **Persona Localization:** All optimization personas translated to selected language
+- **Seamless Switching:** Instant language changes without page reload
+
+### 🚀 **Triple Optimization Modes**
+- **Local Optimizer:** Uses spaCy and Lemminflect for fast, rule-based optimization
+- **LLM-based Optimizer (LangChain):** Uses GPT-5 for advanced, context-aware optimization with **9 specialized personas**
+- **Agent-based Optimizer (LangGraph):** Uses a GPT-5 powered ReAct agent for intelligent, autonomous optimization with search capabilities
+
+### 🎨 **Enhanced UI/UX Design**
+- Modern gradient-based interface with professional styling
+- Responsive design with clean visual hierarchy
+- Improved text wrapping for better code readability
+- Optimized language selector placement
+
+### 📊 **Advanced Analysis & Cost Calculation**
+- **Accurate Token Counting:** Uses `o200k_base` encoding for GPT-5 compatibility
+- **Real-time Savings:** Instant cost and percentage reduction calculations
+- **Multiple LLM Support:** Cost rates for GPT-4, GPT-5, Claude Opus, Claude Sonnet, and LLaMA 2
+- **Custom Pricing:** Support for custom model cost inputs
+
+### 🔍 **Tavily Search Integration**
+- Web search capabilities for the LangGraph agent
+- Real-time information enhancement for prompts
+- Research-enhanced optimization results
+
+### 💾 **Export & Share**
+- Download optimized prompts as text files
+- Share savings statistics and optimization methods
+- URL-based language sharing
 
 ---
 
@@ -22,72 +61,52 @@ This helps you **cut costs** on API calls for models like GPT-5, Claude, and LLa
 ### GPT-5 Agent-Based Search Optimization Results
 ![GPT-5 Agent-Based Search Optimization Results](assets/result-gpt-search.png)
 
+### Arabic Interface - GPT-5 Medical Persona Optimization
+![Arabic Interface - GPT-5 Medical Persona Optimization](assets/detail-result-arabic-gpt5-personna-medical.png)
+
 ### MCP Server Connection
 ![MCP Server Connection](assets/connecting-mcp.png)
 
 ---
 
-## ✨ Features
-
-- **Triple Optimization Modes**
-  - **Local Optimizer:** Uses spaCy and Lemminflect for fast, rule-based optimization.
-  - **LLM-based Optimizer (LangChain):** Uses GPT-5 for advanced, context-aware optimization with **8 specialized personas**.
-  - **Agent-based Optimizer (LangGraph):** Uses a GPT-5 powered ReAct agent for intelligent, autonomous optimization with search capabilities.
-- **Enhanced UI/UX Design**
-  - Modern gradient-based interface with professional styling
-  - Side-by-side layout for optimizer options
-  - Responsive design with clean visual hierarchy
-- **Advanced Analysis & Tokenization**
-  - **Accurate Token Counting:** Uses `o200k_base` encoding for GPT-5 compatibility
-- **Tavily Search Integration:** The LangGraph agent can use Tavily to search the web and enhance prompts with real-time information.
-- **Cost Savings Calculation**
-  - Model-specific cost rates for GPT-4, Claude Opus, Claude Sonnet, and LLaMA 2.
-  - Custom cost inputs for other models.
-  - Percentage and dollar savings displayed instantly.
-- **Download & Share**
-  - Export optimized prompts.
-  - Share savings stats.
-- **Interactive Control**
-  - Adjustable optimization aggressiveness for the local optimizer.
-  - Live token and cost reduction stats.
-
----
-
 ## 🛠 Tech Stack
 
-- [Streamlit](https://streamlit.io/) — UI framework
-- [spaCy](https://spacy.io/) — Linguistic processing
-- [tiktoken](https://github.com/openai/tiktoken) — Token counting
-- [Lemminflect](https://github.com/bjascob/LemmInflect) — Lemmatization
-- [OpenAI](https://github.com/openai/openai-python) — LLM integration
-- [LangChain](https://python.langchain.com/docs/get_started/introduction) — LLM framework
-- [LangGraph](https://langchain-ai.github.io/langgraph/) — Building stateful, multi-actor applications with LLMs
-- [Tavily](https://tavily.com/) — Search API for LLMs
-- Python 3.9+
+- **[Streamlit](https://streamlit.io/)** — Modern UI framework with internationalization support
+- **[spaCy](https://spacy.io/)** — Advanced linguistic processing and NLP
+- **[tiktoken](https://github.com/openai/tiktoken)** — Accurate token counting for cost estimation
+- **[Lemminflect](https://github.com/bjascob/LemmInflect)** — Advanced lemmatization and linguistic optimization
+- **[OpenAI](https://github.com/openai/openai-python)** — GPT-5 integration via AIMLAPI
+- **[LangChain](https://python.langchain.com/docs/get_started/introduction)** — LLM framework for simple optimization
+- **[LangGraph](https://langchain-ai.github.io/langgraph/)** — Building stateful, multi-actor applications with LLMs
+- **[Tavily](https://tavily.com/)** — Search API for research-enhanced optimization
+- **Custom Translations Module** — Modular internationalization system
+- **Python 3.12+** — Modern Python with advanced type support
 
 ---
 
 ## 📦 Installation
 
-### (Recommended) Installation with uv
+### 🎆 Quick Start (Recommended)
 
-`uv` is a fast Python package installer and resolver, written in Rust. It can be used as a drop-in replacement for `pip` and `pip-tools`.
+**Using uv (Fast Rust-based installer):**
 
 ```bash
 # Install uv
 pip install uv
 
-# Create a virtual environment
+# Clone the repository
+git clone https://github.com/yourusername/ai-prompt-optimizer.git
+cd ai-prompt-optimizer
+
+# Create and activate virtual environment
 uv venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
-# Activate the virtual environment
-source .venv/bin/activate
-
-# Install dependencies from pyproject.toml
+# Install dependencies
 uv pip install -e .
 ```
 
-### Installation with pip
+### 🐍 Traditional pip Installation
 
 ```bash
 git clone https://github.com/yourusername/ai-prompt-optimizer.git
@@ -95,30 +114,62 @@ cd ai-prompt-optimizer
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in the root of the project and add your API keys:
+### 🔑 Environment Configuration
+
+Create a `.env` file in the root directory:
+
+```env
+# Required for LLM-based optimization
+AIMLAPI_API_KEY=your_aimlapi_key_here
+
+# Required for agent-based search optimization
+TAVILY_API_KEY=your_tavily_key_here
 ```
-AIMLAPI_API_KEY=<YOUR_API_KEY>
-TAVILY_API_KEY=<YOUR_TAVILY_API_KEY>
-```
+
+**API Key Sources:**
+- **AIMLAPI**: Get your key from [aimlapi.com](https://aimlapi.com)
+- **Tavily**: Get your key from [tavily.com](https://tavily.com)
 
 ---
 
 ## ▶️ Usage
 
+### 🚀 Starting the Application
+
 ```bash
 streamlit run app.py
 ```
 
-1.  Select the **LLM Model** you want to calculate the cost for.
-2.  Choose your **Optimization Model**:
-    *   **spaCy + Lemminflect:** For local, rule-based optimization.
-    *   **GPT-5 (LangGraph Agent):** For autonomous, search-enhanced optimization.
-    *   **GPT-5 (LangChain):** For simpler LLM-based optimization.
-3. If using a GPT-5 optimizer, you can optionally provide an **AIMLAPI API Key** and for the Agent, a **Tavily API Key**.
-4.  Paste your prompt into the **Original Prompt** box.
-5.  If using the local optimizer, adjust the **Optimization Level** slider.
-6.  Click **Optimize**.
-7.  View token & cost savings instantly.
+### 🌍 Language Selection
+
+1. **Choose Your Language**: Select from English, Arabic, or French in the top-right corner
+2. **URL Persistence**: Your language preference is saved in the URL for easy sharing
+3. **Instant Switching**: Language changes apply immediately without page reload
+
+### 🛠️ Optimization Workflow
+
+1. **Select LLM Model**: Choose your target model for cost calculation (GPT-4, GPT-5, Claude, etc.)
+2. **Choose Optimization Method**:
+   - **spaCy + Lemminflect**: Fast, local, rule-based optimization
+   - **GPT-5 (Simple LLM)**: Context-aware optimization with persona selection
+   - **GPT-5 Search (Agent-Based)**: Intelligent optimization with web search capabilities
+   - **Agent (Chat Interface)**: Interactive chat-based optimization
+3. **Configure Settings**:
+   - **For Local Optimizer**: Adjust the optimization level slider (higher = more aggressive)
+   - **For LLM Optimizers**: Select from 9 specialized personas:
+     - Default, UI/UX Designer, Software Engineer, Marketing Copywriter
+     - Creative Writer, Technical Writer, Legal Advisor, Medical Professional, Financial Analyst
+   - **API Keys**: Optionally provide AIMLAPI and Tavily keys (or use .env file)
+4. **Enter Your Prompt**: Paste your original prompt in the text area
+5. **Optimize**: Click the "Optimize" button to process your prompt
+6. **Review Results**: View token savings, cost reduction, and download optimized prompts
+
+### 📊 Understanding Results
+
+- **Token Reduction**: Percentage and absolute token savings
+- **Cost Savings**: Dollar amount saved per API call
+- **Optimization Details**: View applied optimizations and share results
+- **Download**: Export your optimized prompt as a text file
 
 ---
 
@@ -189,23 +240,50 @@ Alternatively, for `promptcraft-hosted`:
 
 ## 📊 Optimization Logic
 
-The optimizer applies one of three methods:
+The optimizer applies one of four sophisticated methods:
 
-1.  **Local Optimizer (spaCy + Lemminflect):**
-    *   **Regex-based text rules** (filler removal, phrase shortening, structure simplification)
-    *   **Linguistic lemmatization** (optional aggressive optimization)
-2.  **LLM-based Optimizer (GPT-5, LangChain):**
-    *   Sends the prompt to the `openai/gpt-5-chat-latest` model via the `aimlapi.com` endpoint for optimization.
-    *   Uses one of **8 Specialized Personas** to guide the optimization.
-3.  **Agent-based Optimizer (GPT-5, LangGraph):**
-    *   Uses a **ReAct Agent** powered by LangGraph and GPT-5.
-    *   The agent can autonomously decide to use the **Tavily Search API** to enhance prompts with real-time information.
-    *   This provides a more intelligent and context-aware optimization.
+### 1. 🚀 **Local Optimizer (spaCy + Lemminflect)**
+- **Regex-based text rules**: Filler removal, phrase shortening, structure simplification
+- **Linguistic lemmatization**: Advanced grammatical optimization
+- **Adjustable aggressiveness**: Control optimization intensity with slider
+- **Speed**: Fastest option, runs entirely offline
 
-### Advanced Tokenization
-- **Model-Specific Encoding:** Uses `o200k_base` for GPT-5 and latest models
-- **Fallback Support:** Automatically falls back to `cl100k_base` for compatibility
-- **Accurate Counting:** Provides precise token estimates for cost calculations
+### 2. 🤖 **LLM-based Optimizer (GPT-5, LangChain)**
+- **Model**: Uses `openai/gpt-5-chat-latest` via `aimlapi.com` endpoint
+- **Persona-Guided**: Choose from 9 specialized personas for context-aware optimization
+- **Quality**: High-quality semantic preservation
+- **Speed**: Medium, depends on API latency
+
+### 3. 🔍 **Agent-based Optimizer (GPT-5, LangGraph)**
+- **ReAct Agent**: Uses LangGraph for autonomous decision-making
+- **Search Integration**: Automatically uses Tavily Search API when beneficial
+- **Intelligence**: Most sophisticated optimization with real-time information
+- **Context-Aware**: Understands when to research additional information
+
+### 4. 💬 **Interactive Chat Interface**
+- **Conversational**: Chat-based optimization with memory
+- **Iterative**: Refine prompts through multiple interactions
+- **Personalized**: Learns from conversation context
+
+### 📝 **Specialized Personas** (Available in all languages)
+
+| Persona | Optimization Focus | Best For |
+|---------|-------------------|----------|
+| **Default** | General optimization | Most prompts |
+| **UI/UX Designer** | User experience clarity | Design-related prompts |
+| **Software Engineer** | Technical precision | Code and development |
+| **Marketing Copywriter** | Persuasive language | Marketing content |
+| **Creative Writer** | Artistic expression | Creative writing |
+| **Technical Writer** | Documentation clarity | Technical documentation |
+| **Legal Advisor** | Precise legal language | Legal documents |
+| **Medical Professional** | Medical accuracy | Healthcare content |
+| **Financial Analyst** | Financial terminology | Financial analysis |
+
+### 📎 **Advanced Tokenization**
+- **Model-Specific Encoding**: Uses `o200k_base` for GPT-5 and latest models
+- **Fallback Support**: Automatically falls back to `cl100k_base` for compatibility
+- **Accurate Counting**: Provides precise token estimates for cost calculations
+- **Real-time Updates**: Token counts update instantly as you type
 
 ---
 
@@ -214,43 +292,102 @@ The optimizer applies one of three methods:
 ```
 .
 ├── .github/              # GitHub Actions workflows
-├── assets/               # Images and assets
-├── mcp/                  # MCP server files
-├── .env                  # Environment variables
-├── .gitignore            # Git ignore file
-├── .python-version       # Python version
-├── app.py                # Main Streamlit application
-├── app_enhanced.py       # Enhanced Streamlit application
-├── Dockerfile            # Dockerfile for deployment
-├── engine.py             # Core optimization logic
+├── assets/               # Images and UI assets
+├── mcp/                  # MCP server implementation
+├── .env                  # Environment variables (not in repo)
+├── .gitignore            # Git ignore rules
+├── .python-version       # Python version specification
+├── app.py                # 🏠 Main Streamlit application
+├── translations.py       # 🌍 Internationalization module
+├── app_enhanced.py       # Enhanced UI version (experimental)
+├── engine.py             # ⚙️ Local optimization engine
+├── llm_optimizer.py      # 🤖 LLM and agent optimization
+├── main.py               # Alternative entry point
+├── Dockerfile            # 🐳 Container configuration
 ├── install.sh            # Installation script
-├── llm_optimizer.py      # LLM-based optimization logic
-├── main.py               # Main script
-├── MCP_README.md         # MCP README file
-├── nixpacks.toml         # Nixpacks configuration
-├── Procfile              # Procfile for deployment
-├── pyproject.toml        # Project configuration
-├── railway.toml          # Railway configuration
-├── README.md             # This README file
-├── requirements.txt      # Python dependencies
+├── start.sh              # Startup script
 ├── setup.sh              # Setup script
-├── start.sh              # Start script
-└── uv.lock               # uv lock file
+├── nixpacks.toml         # Nixpacks deployment config
+├── railway.toml          # Railway deployment config
+├── pyproject.toml        # 📦 Project configuration (uv)
+├── requirements.txt      # 📦 Dependencies (pip)
+├── uv.lock               # uv lock file
+└── README.md             # This documentation
 ```
+
+### 📚 **Core Modules**
+
+| File | Purpose | Key Features |
+|------|---------|-------------|
+| **app.py** | Main UI application | Streamlit interface, language switching, cost calculation |
+| **translations.py** | Internationalization | 3-language support, persona translations, helper functions |
+| **engine.py** | Local optimization | spaCy + Lemminflect processing, rule-based optimization |
+| **llm_optimizer.py** | AI optimization | LangChain/LangGraph integration, persona system, search |
+| **mcp/** | MCP server | Model Control Protocol implementation, FastMCP server |
 
 ---
 
 ## 💡 Example Prompts for Testing
 
+### 🌍 **Multilingual Testing**
+
+Test the internationalization features by switching between languages and observing how personas and UI elements change.
+
+**Quick Test**: Switch to French, select "Rédacteur marketing" persona, then switch to Arabic and select "كاتب إعلانات تسويقية" — notice they're the same persona in different languages!
+
+### 🇲🇦 **Arabic Testing Examples**
+
+*Test these prompts while the interface is set to Arabic (العربية) to experience full RTL support and Arabic personas.*
+
+| الشخصية (Persona) | جودة المطالبة | مثال المطالبة |
+| --- | --- | --- |
+| **افتراضي** | ضعيف | "اعطني كود" |
+| | متوسط | "من فضلك اعطني كود شامل ومفصل للغاية لتطبيق ويب بلغة البايثون" |
+| | جيد | "اكتب نص برمجي بلغة Python لتطبيق Flask بسيط مع نقطة نهاية واحدة ترجع 'مرحبا بالعالم!'. أضف تعليقات لشرح كل جزء من الكود." |
+| **مصمم واجهة المستخدم/تجربة المستخدم** | ضعيف | "اجعله يبدو أفضل" |
+| | متوسط | "ساعدني في تحسين تصميم واجهة المستخدم وتجربة المستخدم لموقعي الإلكتروني" |
+| | جيد | "حلل تدفق المستخدم لعملية الدفع في متجرنا الإلكتروني وحدد ثلاث مناطق للتحسين لتقليل هجر عربة التسوق. قدم إطارات سلكية للتغييرات المقترحة." |
+| **مهندس برمجيات** | ضعيف | "الكود مكسور" |
+| | متوسط | "أواجه خطأ null pointer exception في كود Java ويجب أن أحل هذه المشكلة بأسرع وقت ممكن" |
+| | جيد | "أواجه خطأ `NullPointerException` في تطبيق Java في السطر 42 من ملف `UserAuthentication.java`. يحدث الخطأ عند محاولة الوصول إلى خاصية `username` من كائن `User`. قدم مقطع كود للتعامل مع حالة null بأمان." |
+| **كاتب إعلانات تسويقية** | ضعيف | "سوق منتجي" |
+| | متوسط | "اكتب وصف منتج مقنع وجذاب لتطبيق الهاتف المحمول الجديد الخاص بي" |
+| | جيد | "اكتب وصف منتج مقنع لتطبيق هاتف محمول جديد يساعد المستخدمين على تعلم لغة جديدة. سلط الضوء على الميزات الرئيسية والفوائد والجمهور المستهدف. استخدم لغة مقنعة لتشجيع التحميلات." |
+| **كاتب إبداعي** | ضعيف | "اكتب قصة" |
+| | متوسط | "اكتب قصة مثيرة ومشوقة عن تنين يذهب في مغامرات" |
+| | جيد | "اكتب قصة قصيرة عن تنين صغير يخاف من المرتفعات ويجب أن يتغلب على خوفه لإنقاذ مملكته من تهديد وشيك. يجب أن تكون القصة مناسبة للقراء الشباب." |
+| **كاتب تقني** | ضعيف | "اكتب توثيق" |
+| | متوسط | "أنشئ توثيق شامل لواجهة برمجة التطبيقات الخاصة بالبرنامج يشرح كل ما يحتاج المستخدمون لمعرفته" |
+| | جيد | "أنشئ توثيق API لنقطة نهاية REST تتعامل مع مصادقة المستخدم. ضمن أمثلة الطلب/الاستجابة ورموز الأخطاء ومعلومات تحديد المعدل." |
+| **مستشار قانوني** | ضعيف | "ما رأيك القانوني" |
+| | متوسط | "اشرح القوانين واللوائح المتعلقة بحماية البيانات في الشركات" |
+| | جيد | "اشرح المعايير التشخيصية للرجفان الأذيني، بما في ذلك نتائج تخطيط القلب وأعراض المريض وبروتوكولات العلاج المبنية على الأدلة وفقاً للمبادئ التوجيهية الحالية لأمراض القلب." |
+| **أخصائي طبي** | ضعيف | "ما المشكلة معي" |
+| | متوسط | "اشرح الأعراض والعلاجات المحتملة لأمراض القلب والأوعية الدموية الشائعة التي تصيب البالغين" |
+| | جيد | "اشرح المعايير التشخيصية للرجفان الأذيني، بما في ذلك نتائج تخطيط القلب وأعراض المريض وبروتوكولات العلاج المبنية على الأدلة وفقاً للمبادئ التوجيهية الحالية لأمراض القلب." |
+| **محلل مالي** | ضعيف | "هل هذا السهم جيد" |
+| | متوسط | "حلل الأداء المالي لشركات التكنولوجيا وقدم توصيات الاستثمار" |
+| | جيد | "قم بتحليل DCF لشركة SaaS بإيرادات سنوية متكررة قدرها 50 مليون دولار ومعدل نمو 25% ومعدل تراجع 15%. ضمن تحليل الحساسية للافتراضات الرئيسية ومضاعفات الشركات المقارنة." |
+
+### 🧪 **Arabic Optimization Test Cases**
+
+| النوع | المطالبة للاختبار |
+| --- | --- |
+| **طويل/مفصل** | "أرجو منك بشدة أن تساعدني بتقديم معلومات مفصلة جداً وشاملة عن الطرق والتقنيات المختلفة المستخدمة حالياً في مجال التعلم الآلي، وخاصة تلك التي تعتبر الأكثر فعالية وكفاءة في الوقت الحاضر، مع شرح مفصل لكل طريقة وتقنية على حدة." |
+| **متكرر** | "من فضلك حلل وافحص البيانات بعناية وبدقة شديدة، مع التأكد من النظر إلى جميع التفاصيل المهمة والمعلومات الهامة التي قد تكون ذات صلة أو مفيدة لفهم الصورة الكاملة والوضع العام بشكل شامل ومفصل." |
+| **رسمي/جامد** | "سيكون من المفيد جداً إذا كان بإمكانكم تقديم تحليل شامل بخصوص تطبيق حلول الذكاء الاصطناعي في سياق بيئات الأعمال الحديثة، مع الأخذ في الاعتبار العوامل المختلفة التي تساهم في النشر الناجح لهذه التقنيات." |
+
 ### 🔍 **Research-Based Prompts** (Test Tavily Integration)
 
-| Persona | Complexity | Prompt |
+*These prompts work best with the "GPT-5 Search (Agent-Based)" optimizer to demonstrate intelligent search integration.*
+
+| Persona | Test Focus | Prompt |
 | --- | --- | --- |
-| **Default** | Research | "Research and analyze the latest developments in quantum computing breakthroughs announced in 2024. Provide a comprehensive summary of the top 3 most significant advancements, including their potential impact on cybersecurity and data encryption methods." |
-| **Software Engineer** | Research | "Investigate the current state of WebAssembly adoption in enterprise applications as of 2024. Compare performance benchmarks against traditional JavaScript execution and provide code examples demonstrating WASM integration with modern web frameworks like React or Vue.js." |
-| **Financial Analyst** | Research | "Analyze the recent Federal Reserve interest rate decisions in 2024 and their impact on tech stock valuations. Research specific examples from major companies like NVIDIA, Apple, and Microsoft, including their quarterly earnings responses to monetary policy changes." |
-| **Medical Professional** | Research | "Research the latest clinical trial results for GLP-1 receptor agonists in treating obesity published in 2024. Summarize efficacy data, side effect profiles, and compare outcomes across different patient populations, citing peer-reviewed medical literature." |
-| **Legal Advisor** | Research | "Investigate recent changes to EU AI Act regulations implemented in 2024 and their implications for US companies operating in European markets. Provide specific compliance requirements and recent enforcement actions or precedents." |
+| **Default** | General Research | "Research and analyze the latest developments in quantum computing breakthroughs announced in 2024. Provide a comprehensive summary of the top 3 most significant advancements, including their potential impact on cybersecurity and data encryption methods." |
+| **Software Engineer** | Technical Research | "Investigate the current state of WebAssembly adoption in enterprise applications as of 2024. Compare performance benchmarks against traditional JavaScript execution and provide code examples demonstrating WASM integration with modern web frameworks like React or Vue.js." |
+| **Financial Analyst** | Market Research | "Analyze the recent Federal Reserve interest rate decisions in 2024 and their impact on tech stock valuations. Research specific examples from major companies like NVIDIA, Apple, and Microsoft, including their quarterly earnings responses to monetary policy changes." |
+| **Medical Professional** | Clinical Research | "Research the latest clinical trial results for GLP-1 receptor agonists in treating obesity published in 2024. Summarize efficacy data, side effect profiles, and compare outcomes across different patient populations, citing peer-reviewed medical literature." |
+| **Legal Advisor** | Regulatory Research | "Investigate recent changes to EU AI Act regulations implemented in 2024 and their implications for US companies operating in European markets. Provide specific compliance requirements and recent enforcement actions or precedents." |
 
 ### 📝 **Standard Optimization Prompts**
 
@@ -291,18 +428,60 @@ The optimizer applies one of three methods:
 
 ---
 
+## 🎆 What's New in This Version
+
+### 🌍 **Internationalization (i18n)**
+- **3 Languages**: Full support for English, Arabic, and French
+- **Smart Personas**: All 9 personas professionally translated
+- **URL Persistence**: Language preferences saved in URL
+- **Seamless UX**: No page reloads when switching languages
+
+### 🎨 **UI/UX Improvements**
+- **Better Text Wrapping**: Code blocks now wrap properly
+- **Optimized Layout**: Improved language selector placement
+- **Enhanced Styling**: Professional gradient interface
+- **Responsive Design**: Works great on all screen sizes
+
+### 🛠️ **Technical Enhancements**
+- **Modular Architecture**: Translations moved to dedicated module
+- **Type Safety**: Improved type annotations throughout
+- **Modern APIs**: Uses latest Streamlit features
+- **Better Error Handling**: More robust error management
+
+### 🚀 **Performance Optimizations**
+- **Faster Loading**: Reduced import time
+- **Efficient Translations**: Optimized lookup system
+- **Smart Caching**: Better session state management
+
+---
+
 ## 📜 License
 
-MIT License — feel free to use and modify.
+MIT License — feel free to use, modify, and distribute.
 
 ---
 
 ## 🤝 Contributing to Team Promptcraft
 
-![Main UI](assets/02.png)
+![Team Promptcraft](assets/02.png)
+
+We welcome contributions! Here's how you can help:
+
+1. **🌍 Add More Languages**: Help us support more languages
+2. **🤖 Improve Personas**: Enhance optimization personas
+3. **📊 Add Features**: Contribute new optimization methods
+4. **🐛 Report Issues**: Help us fix bugs and improve UX
+5. **📝 Documentation**: Improve our docs and examples
 
 ---
 
 ## ⭐ Show Your Support
 
-If you find this useful, **star this repo** on GitHub and share it with your network!
+If you find AI Prompt Optimizer useful:
+
+- ⭐ **Star this repo** on GitHub
+- 👤 **Share** it with your network
+- 💬 **Join our community** discussions
+- 📝 **Write** about your optimization results
+
+**Happy Optimizing!** 🚀
