@@ -56,7 +56,22 @@ def display_mcp_connection_info():
     with st.expander("🔌 Connect to MCP Server", expanded=False):
         st.subheader("Setup with your AI assistant")
         
-        # Tab selection with SVG icons
+        # Tab selection with local SVG icons
+        import base64
+        
+        # Read and encode SVG files
+        def get_svg_icon(filename):
+            try:
+                with open(f"assets/{filename}", "r") as f:
+                    svg_content = f.read()
+                    return f"data:image/svg+xml;base64,{base64.b64encode(svg_content.encode()).decode()}"
+            except:
+                return ""
+        
+        vscode_icon = get_svg_icon("vscode.svg")
+        cursor_icon = get_svg_icon("cursor.svg") 
+        claude_icon = get_svg_icon("claude-color.svg")
+        
         tab1, tab2, tab3, tab4 = st.tabs([
             "VSCode", 
             "Cursor", 
@@ -64,38 +79,38 @@ def display_mcp_connection_info():
             "Claude Desktop"
         ])
         
-        # Add custom CSS for tab icons
+        # Add custom CSS for tab icons using local SVGs
         st.markdown(
-            """
+            f"""
             <style>
-            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(1) {
-                background-image: url('https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg');
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(1) {{
+                background-image: url('{vscode_icon}');
                 background-size: 16px 16px;
                 background-repeat: no-repeat;
                 background-position: 8px center;
                 padding-left: 32px;
-            }
-            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(2) {
-                background-image: url('https://cursor.sh/brand/icon.svg');
+            }}
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(2) {{
+                background-image: url('{cursor_icon}');
                 background-size: 16px 16px;
                 background-repeat: no-repeat;
                 background-position: 8px center;
                 padding-left: 32px;
-            }
-            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(3) {
-                background-image: url('https://claude.ai/favicon.ico');
+            }}
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(3) {{
+                background-image: url('{claude_icon}');
                 background-size: 16px 16px;
                 background-repeat: no-repeat;
                 background-position: 8px center;
                 padding-left: 32px;
-            }
-            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(4) {
-                background-image: url('https://claude.ai/favicon.ico');
+            }}
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(4) {{
+                background-image: url('{claude_icon}');
                 background-size: 16px 16px;
                 background-repeat: no-repeat;
                 background-position: 8px center;
                 padding-left: 32px;
-            }
+            }}
             </style>
             """,
             unsafe_allow_html=True,
