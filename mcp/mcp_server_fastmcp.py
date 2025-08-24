@@ -176,6 +176,11 @@ def fetch_persona_details(persona_id: str) -> str:
         raise ValueError(f"Persona with id {persona_id} not found")
     return PERSONAS[persona_id]
 
+@mcp.tool
+def health_check() -> str:
+    """Health check endpoint for Railway and monitoring."""
+    return "MCP Prompt Optimizer Server is running!"
+
 @mcp.prompt
 def optimize_for_persona(
     text: str = Field(description="Text to optimize"),
