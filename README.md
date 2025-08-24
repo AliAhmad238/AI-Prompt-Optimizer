@@ -7,17 +7,23 @@ This helps you **cut costs** on API calls for models like GPT-5, Claude, and LLa
 
 ## 📸 Screenshots
 
-### Main Interface
-
+### Main Application Interface
 ![Main UI](assets/01.png)
 
-### Main Interface
+### Optimization Options
+![Optimization Options](assets/optimization-options.png)
 
-![Detailed Results](assets/main_ui.png)
+### spaCy Optimization Results
+![spaCy Optimization Results](assets/details-result-of-spacy.png)
 
-### Detailed Results
+### GPT-5 Simple LLM Optimization Results
+![GPT-5 Simple LLM Optimization Results](assets/details-result-of-simple-llm.png)
 
-![Detailed Results](assets/detailed_results.png)
+### GPT-5 Agent-Based Search Optimization Results
+![GPT-5 Agent-Based Search Optimization Results](assets/result-gpt-search.png)
+
+### MCP Server Connection
+![MCP Server Connection](assets/connecting-mcp.png)
 
 ---
 
@@ -116,6 +122,71 @@ streamlit run app.py
 
 ---
 
+## 🔌 Connect to MCP Server
+
+### Setup with your AI assistant
+
+[Share feedback](#)
+
+---
+
+#### <img src="assets/vscode.svg" width="24" height="24"> VSCode MCP
+
+Create a new HF token (READ), copy the snippet below into `.vscode/mcp.json` then update `<YOUR_HF_TOKEN>` with your actual token.
+
+```json
+{
+  "servers": {
+    "hf-mcp-server": {
+      "url": "https://huggingface.co/mcp"
+    }
+  }
+}
+```
+
+---
+
+#### <img src="assets/cursor.svg" width="24" height="24"> Claude Code
+
+```bash
+claude mcp add hf-mcp-server -t http https://huggingface.co/mcp
+```
+
+---
+
+#### <img src="assets/claude-color.svg" width="24" height="24"> Claude Desktop
+
+```json
+{
+  "mcpServers": {
+    "hf-mcp-server": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://huggingface.co/mcp",
+        "--header",
+        "Authorization: Bearer <YOUR_HF_TOKEN>"
+      ]
+    }
+  }
+}
+```
+
+Alternatively, for `promptcraft-hosted`:
+
+```json
+{
+  "mcpServers": {
+    "promptcraft-hosted": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://bm-prompt-enhancer.fastmcp.app/mcp"]
+    }
+  }
+}
+```
+
+---
+
 ## 📊 Optimization Logic
 
 The optimizer applies one of three methods:
@@ -142,16 +213,29 @@ The optimizer applies one of three methods:
 
 ```
 .
-├── app.py                # Streamlit UI
-├── engine.py             # Local optimization logic
+├── .github/              # GitHub Actions workflows
+├── assets/               # Images and assets
+├── mcp/                  # MCP server files
+├── .env                  # Environment variables
+├── .gitignore            # Git ignore file
+├── .python-version       # Python version
+├── app.py                # Main Streamlit application
+├── app_enhanced.py       # Enhanced Streamlit application
+├── Dockerfile            # Dockerfile for deployment
+├── engine.py             # Core optimization logic
+├── install.sh            # Installation script
 ├── llm_optimizer.py      # LLM-based optimization logic
-├── requirements.txt      # Python dependencies
+├── main.py               # Main script
+├── MCP_README.md         # MCP README file
+├── nixpacks.toml         # Nixpacks configuration
+├── Procfile              # Procfile for deployment
 ├── pyproject.toml        # Project configuration
-├── .env                  # API key storage
-├── assets/
-│   ├── main_ui.png
-│   └── detailed_results.png
-└── README.md
+├── railway.toml          # Railway configuration
+├── README.md             # This README file
+├── requirements.txt      # Python dependencies
+├── setup.sh              # Setup script
+├── start.sh              # Start script
+└── uv.lock               # uv lock file
 ```
 
 ---
