@@ -1,9 +1,13 @@
 # 🚀 AI Prompt Optimizer
 
-**AI Prompt Optimizer** is a multilingual Streamlit-based tool that intelligently shortens and optimizes your AI prompts, reducing token usage while maintaining semantic integrity.  
+**AI Prompt Optimizer** is a multilingual Streamlit-based tool that intelligently shortens and optimizes your AI prompts, reducing token usage while maintaining semantic integrity.
 This helps you **cut costs** on API calls for models like GPT-5, Claude, and LLaMA, without sacrificing output quality.
 
 🌍 **Now available in English, Arabic, and French!**
+
+### 🏆 Hackathon Project
+
+This project was created as part of the [Co-Creating with GPT-5 Hackathon](https://lablab.ai/event/co-creating-with-gpt-5/promptcraft/ai-prompt-optimizer) hosted by Lablab AI.
 
 ---
 
@@ -183,13 +187,13 @@ streamlit run app.py
 
 #### <img src="assets/vscode.svg" width="24" height="24"> VSCode MCP
 
-Create a new HF token (READ), copy the snippet below into `.vscode/mcp.json` then update `<YOUR_HF_TOKEN>` with your actual token.
+Add the snippet below to your `.vscode/mcp.json` file:
 
 ```json
 {
   "servers": {
-    "hf-mcp-server": {
-      "url": "https://huggingface.co/mcp"
+    "promptcraft-hosted": {
+      "url": "https://bm-prompt-enhancer.fastmcp.app/mcp"
     }
   }
 }
@@ -200,30 +204,14 @@ Create a new HF token (READ), copy the snippet below into `.vscode/mcp.json` the
 #### <img src="assets/cursor.svg" width="24" height="24"> Claude Code
 
 ```bash
-claude mcp add hf-mcp-server -t http https://huggingface.co/mcp
+claude mcp add promptcraft-hosted -t http https://bm-prompt-enhancer.fastmcp.app/mcp
 ```
 
 ---
 
 #### <img src="assets/claude-color.svg" width="24" height="24"> Claude Desktop
 
-```json
-{
-  "mcpServers": {
-    "hf-mcp-server": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "https://huggingface.co/mcp",
-        "--header",
-        "Authorization: Bearer <YOUR_HF_TOKEN>"
-      ]
-    }
-  }
-}
-```
-
-Alternatively, for `promptcraft-hosted`:
+Add to your Claude Desktop configuration file:
 
 ```json
 {
@@ -337,121 +325,28 @@ Test the internationalization features by switching between languages and observ
 
 ### 🇲🇦 **Arabic Testing Examples**
 
-*Test these prompts while the interface is set to Arabic (العربية) to experience full RTL support and Arabic personas.*
+*Test these prompts in Arabic (العربية) to experience full RTL support.*
 
-| الشخصية (Persona) | جودة المطالبة | مثال المطالبة |
-| --- | --- | --- |
-| **افتراضي** | ضعيف | "اعطني كود" |
-| | متوسط | "من فضلك اعطني كود شامل ومفصل للغاية لتطبيق ويب بلغة البايثون" |
-| | جيد | "اكتب نص برمجي بلغة Python لتطبيق Flask بسيط مع نقطة نهاية واحدة ترجع 'مرحبا بالعالم!'. أضف تعليقات لشرح كل جزء من الكود." |
-| **مصمم واجهة المستخدم/تجربة المستخدم** | ضعيف | "اجعله يبدو أفضل" |
-| | متوسط | "ساعدني في تحسين تصميم واجهة المستخدم وتجربة المستخدم لموقعي الإلكتروني" |
-| | جيد | "حلل تدفق المستخدم لعملية الدفع في متجرنا الإلكتروني وحدد ثلاث مناطق للتحسين لتقليل هجر عربة التسوق. قدم إطارات سلكية للتغييرات المقترحة." |
-| **مهندس برمجيات** | ضعيف | "الكود مكسور" |
-| | متوسط | "أواجه خطأ null pointer exception في كود Java ويجب أن أحل هذه المشكلة بأسرع وقت ممكن" |
-| | جيد | "أواجه خطأ `NullPointerException` في تطبيق Java في السطر 42 من ملف `UserAuthentication.java`. يحدث الخطأ عند محاولة الوصول إلى خاصية `username` من كائن `User`. قدم مقطع كود للتعامل مع حالة null بأمان." |
-| **كاتب إعلانات تسويقية** | ضعيف | "سوق منتجي" |
-| | متوسط | "اكتب وصف منتج مقنع وجذاب لتطبيق الهاتف المحمول الجديد الخاص بي" |
-| | جيد | "اكتب وصف منتج مقنع لتطبيق هاتف محمول جديد يساعد المستخدمين على تعلم لغة جديدة. سلط الضوء على الميزات الرئيسية والفوائد والجمهور المستهدف. استخدم لغة مقنعة لتشجيع التحميلات." |
-| **كاتب إبداعي** | ضعيف | "اكتب قصة" |
-| | متوسط | "اكتب قصة مثيرة ومشوقة عن تنين يذهب في مغامرات" |
-| | جيد | "اكتب قصة قصيرة عن تنين صغير يخاف من المرتفعات ويجب أن يتغلب على خوفه لإنقاذ مملكته من تهديد وشيك. يجب أن تكون القصة مناسبة للقراء الشباب." |
-| **كاتب تقني** | ضعيف | "اكتب توثيق" |
-| | متوسط | "أنشئ توثيق شامل لواجهة برمجة التطبيقات الخاصة بالبرنامج يشرح كل ما يحتاج المستخدمون لمعرفته" |
-| | جيد | "أنشئ توثيق API لنقطة نهاية REST تتعامل مع مصادقة المستخدم. ضمن أمثلة الطلب/الاستجابة ورموز الأخطاء ومعلومات تحديد المعدل." |
-| **مستشار قانوني** | ضعيف | "ما رأيك القانوني" |
-| | متوسط | "اشرح القوانين واللوائح المتعلقة بحماية البيانات في الشركات" |
-| | جيد | "اشرح المعايير التشخيصية للرجفان الأذيني، بما في ذلك نتائج تخطيط القلب وأعراض المريض وبروتوكولات العلاج المبنية على الأدلة وفقاً للمبادئ التوجيهية الحالية لأمراض القلب." |
-| **أخصائي طبي** | ضعيف | "ما المشكلة معي" |
-| | متوسط | "اشرح الأعراض والعلاجات المحتملة لأمراض القلب والأوعية الدموية الشائعة التي تصيب البالغين" |
-| | جيد | "اشرح المعايير التشخيصية للرجفان الأذيني، بما في ذلك نتائج تخطيط القلب وأعراض المريض وبروتوكولات العلاج المبنية على الأدلة وفقاً للمبادئ التوجيهية الحالية لأمراض القلب." |
-| **محلل مالي** | ضعيف | "هل هذا السهم جيد" |
-| | متوسط | "حلل الأداء المالي لشركات التكنولوجيا وقدم توصيات الاستثمار" |
-| | جيد | "قم بتحليل DCF لشركة SaaS بإيرادات سنوية متكررة قدرها 50 مليون دولار ومعدل نمو 25% ومعدل تراجع 15%. ضمن تحليل الحساسية للافتراضات الرئيسية ومضاعفات الشركات المقارنة." |
-
-### 🧪 **Arabic Optimization Test Cases**
-
-| النوع | المطالبة للاختبار |
+| الشخصية (Persona) | مثال المطالبة |
 | --- | --- |
-| **طويل/مفصل** | "أرجو منك بشدة أن تساعدني بتقديم معلومات مفصلة جداً وشاملة عن الطرق والتقنيات المختلفة المستخدمة حالياً في مجال التعلم الآلي، وخاصة تلك التي تعتبر الأكثر فعالية وكفاءة في الوقت الحاضر، مع شرح مفصل لكل طريقة وتقنية على حدة." |
-| **متكرر** | "من فضلك حلل وافحص البيانات بعناية وبدقة شديدة، مع التأكد من النظر إلى جميع التفاصيل المهمة والمعلومات الهامة التي قد تكون ذات صلة أو مفيدة لفهم الصورة الكاملة والوضع العام بشكل شامل ومفصل." |
-| **رسمي/جامد** | "سيكون من المفيد جداً إذا كان بإمكانكم تقديم تحليل شامل بخصوص تطبيق حلول الذكاء الاصطناعي في سياق بيئات الأعمال الحديثة، مع الأخذ في الاعتبار العوامل المختلفة التي تساهم في النشر الناجح لهذه التقنيات." |
+| **افتراضي** | "اكتب نص برمجي بلغة Python لتطبيق Flask بسيط مع نقطة نهاية واحدة ترجع 'مرحبا بالعالم!'" |
+| **مهندس برمجيات** | "أواجه خطأ `NullPointerException` في تطبيق Java في السطر 42 من ملف `UserAuthentication.java`" |
+| **كاتب إعلانات تسويقية** | "اكتب وصف منتج مقنع لتطبيق هاتف محمول جديد يساعد المستخدمين على تعلم لغة جديدة" |
 
 ### 🔍 **Research-Based Prompts** (Test Tavily Integration)
 
-*These prompts work best with the "GPT-5 Search (Agent-Based)" optimizer to demonstrate intelligent search integration.*
+*Test with "GPT-5 Search (Agent-Based)" optimizer for intelligent search integration.*
 
-| Persona | Test Focus | Prompt |
-| --- | --- | --- |
-| **Default** | General Research | "Research and analyze the latest developments in quantum computing breakthroughs announced in 2024. Provide a comprehensive summary of the top 3 most significant advancements, including their potential impact on cybersecurity and data encryption methods." |
-| **Software Engineer** | Technical Research | "Investigate the current state of WebAssembly adoption in enterprise applications as of 2024. Compare performance benchmarks against traditional JavaScript execution and provide code examples demonstrating WASM integration with modern web frameworks like React or Vue.js." |
-| **Financial Analyst** | Market Research | "Analyze the recent Federal Reserve interest rate decisions in 2024 and their impact on tech stock valuations. Research specific examples from major companies like NVIDIA, Apple, and Microsoft, including their quarterly earnings responses to monetary policy changes." |
-| **Medical Professional** | Clinical Research | "Research the latest clinical trial results for GLP-1 receptor agonists in treating obesity published in 2024. Summarize efficacy data, side effect profiles, and compare outcomes across different patient populations, citing peer-reviewed medical literature." |
-| **Legal Advisor** | Regulatory Research | "Investigate recent changes to EU AI Act regulations implemented in 2024 and their implications for US companies operating in European markets. Provide specific compliance requirements and recent enforcement actions or precedents." |
+**Example**: "Research quantum computing breakthroughs in 2024 and analyze their impact on cybersecurity and encryption methods."
 
-### 📝 **Standard Optimization Prompts**
+### 📝 **Optimization Quality Examples**
 
-| Persona | Quality | Prompt |
-| --- | --- | --- |
-| **Default** | Bad | "give me code" |
-| | Medium | "Can you please very carefully and thoroughly provide me with the complete python code for a flask application that works properly" |
-| | Good | "Generate a Python script for a simple Flask application with a single endpoint that returns 'Hello, World!'. Include comments to explain each part of the code." |
-| **UI/UX Designer** | Bad | "make it look better" |
-| | Medium | "Please help me improve the overall user interface and user experience design of my website to make it more attractive and usable" |
-| | Good | "Analyze the user flow for our e-commerce checkout process and identify three areas for improvement to reduce cart abandonment. Provide wireframes for the proposed changes." |
-| **Software Engineer** | Bad | "my code is broken" |
-| | Medium | "I'm getting a null pointer exception in my java code and I really need help fixing this issue as soon as possible" |
-| | Good | "I'm encountering a `NullPointerException` in my Java application on line 42 of the `UserAuthentication.java` file. The error occurs when trying to access the `username` property of a `User` object. Provide a code snippet to safely handle this null case." |
-| **Marketing Copywriter** | Bad | "sell my product" |
-| | Medium | "Please write a really compelling and engaging product description for my brand new mobile application" |
-| | Good | "Craft a compelling product description for a new mobile app that helps users learn a new language. Highlight the key features, benefits, and target audience. Use persuasive language to encourage downloads." |
-| **Creative Writer** | Bad | "write a story" |
-| | Medium | "Write a very interesting and captivating story about a dragon that goes on adventures" |
-| | Good | "Write a short story about a young dragon who is afraid of heights and must overcome their fear to save their kingdom from a looming threat. The story should be suitable for young adult readers." |
-| **Technical Writer** | Bad | "write docs" |
-| | Medium | "Please create comprehensive documentation for my software API that explains everything users need to know" |
-| | Good | "Create API documentation for a REST endpoint that handles user authentication. Include request/response examples, error codes, and rate limiting information." |
-| **Medical Professional** | Bad | "what's wrong with me" |
-| | Medium | "Please explain the symptoms and potential treatments for common cardiovascular conditions that affect adults" |
-| | Good | "Explain the diagnostic criteria for atrial fibrillation, including ECG findings, patient symptoms, and evidence-based treatment protocols according to current cardiology guidelines." |
-| **Financial Analyst** | Bad | "is this stock good" |
-| | Medium | "Please analyze the financial performance of technology companies and provide investment recommendations" |
-| | Good | "Perform a DCF analysis for a SaaS company with $50M ARR, 25% growth rate, and 15% churn. Include sensitivity analysis for key assumptions and comparable company multiples." |
-
-### 🎯 **Extreme Optimization Test Cases**
-
-| Type | Prompt |
+| Quality | Example Prompt |
 | --- | --- |
-| **Verbose/Wordy** | "I would really, really appreciate it very much if you could possibly help me out by providing me with some extremely detailed and comprehensive information about the various different methods and techniques that are currently being used in the field of machine learning, particularly those that are considered to be the most effective and efficient approaches." |
-| **Redundant** | "Please analyze and examine the data carefully and thoroughly, making sure to look at all the important details and significant information that might be relevant or useful for understanding the complete picture and overall situation." |
-| **Formal/Stiff** | "It would be most beneficial if you could provide a comprehensive analysis regarding the implementation of artificial intelligence solutions within the context of modern business environments, taking into consideration the various factors that contribute to successful deployment." |
-
----
-
-## 🎆 What's New in This Version
-
-### 🌍 **Internationalization (i18n)**
-- **3 Languages**: Full support for English, Arabic, and French
-- **Smart Personas**: All 9 personas professionally translated
-- **URL Persistence**: Language preferences saved in URL
-- **Seamless UX**: No page reloads when switching languages
-
-### 🎨 **UI/UX Improvements**
-- **Better Text Wrapping**: Code blocks now wrap properly
-- **Optimized Layout**: Improved language selector placement
-- **Enhanced Styling**: Professional gradient interface
-- **Responsive Design**: Works great on all screen sizes
-
-### 🛠️ **Technical Enhancements**
-- **Modular Architecture**: Translations moved to dedicated module
-- **Type Safety**: Improved type annotations throughout
-- **Modern APIs**: Uses latest Streamlit features
-- **Better Error Handling**: More robust error management
-
-### 🚀 **Performance Optimizations**
-- **Faster Loading**: Reduced import time
-- **Efficient Translations**: Optimized lookup system
-- **Smart Caching**: Better session state management
+| **Bad** | "give me code" or "make it look better" |
+| **Medium** | "Please help improve the UI/UX design of my website to make it more attractive" |
+| **Good** | "Generate a Python Flask app with a /hello endpoint returning 'Hello, World!' with inline comments" |
+| **Verbose** | "I would really, really appreciate it very much if you could possibly help me out by providing me with some extremely detailed and comprehensive information..." |
 
 ---
 
